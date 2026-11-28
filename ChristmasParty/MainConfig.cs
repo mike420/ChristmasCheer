@@ -1,0 +1,103 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using BepInEx.Configuration;
+using Jotunn.Extensions;
+
+namespace ChristmasParty;
+
+internal static class MainConfig
+{
+	public static ConfigEntry<bool> modEnabled;
+
+	public static void InitConfigs(ConfigFile config)
+	{
+		modEnabled = config.BindConfigInOrder("General Settings", "Enable Plugin", defaultValue: true, "Enable plugin.\n(A local setting, never synced from a server).\n", synced: false, sectionOrder: true, settingOrder: true);
+
+		// Decimal settings rounded (and kept in range) whichever editor sets them
+		MagicMike.ModSettings.ConfigRounding.RoundAll(config);
+
+		CarryOverOldSections(config);
+	}
+	// Sections that were renamed: the new name, and the names it had before
+	private static readonly Dictionary<string, string[]> OldSections = new Dictionary<string, string[]>
+	{
+	};
+
+	/// <summary>
+	/// Sections are numbered in the config file ("2 - Shape"), so adding or removing one renumbers those after it, and a setting
+	/// saved under the old number would be left behind (orphaned) and go back to its default. A setting still at its default
+	/// takes the value it had under its section's old number (or old name, from <see cref="OldSections"/>), and the old entry
+	/// is removed from the file.
+	/// </summary>
+	private static void CarryOverOldSections(ConfigFile config)
+	{
+		Dictionary<ConfigDefinition, string> orphans;
+		try
+		{
+			PropertyInfo property = typeof(ConfigFile).GetProperty("OrphanedEntries", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+			orphans = property?.GetValue(config) as Dictionary<ConfigDefinition, string>;
+		}
+		catch (System.Exception e)
+		{
+			Jotunn.Logger.LogWarning("[ChristmasParty] Could not look for settings under old section names: " + e.Message);
+			return;
+		}
+		if (orphans == null || orphans.Count == 0)
+		{
+			return;
+		}
+
+		int carried = 0, dropped = 0;
+		HashSet<ConfigEntryBase> handled = new HashSet<ConfigEntryBase>();
+		bool saveOnSet = config.SaveOnConfigSet;
+		config.SaveOnConfigSet = false;
+		try
+		{
+			// An earlier renumbering can leave the same setting under several old numbers; the highest is the latest
+			foreach (ConfigDefinition old in orphans.Keys.OrderByDescending(d => SectionNumber(d.Section)).ToList())
+			{
+				string oldName = SectionName(old.Section);
+				ConfigEntryBase entry = ((IDictionary<ConfigDefinition, ConfigEntryBase>)config).Values.FirstOrDefault(e => e.Definition.Key == old.Key && e.Definition.Section != old.Section
+					&& (SectionName(e.Definition.Section) == oldName || OldSections.TryGetValue(SectionName(e.Definition.Section), out string[] before) && before.Contains(oldName)));
+				if (entry == null)
+				{
+					continue;   // (not one of ours any more: left as it is)
+				}
+				if (handled.Add(entry) && Equals(entry.BoxedValue, entry.DefaultValue))
+				{
+					try
+					{
+						entry.SetSerializedValue(orphans[old]);
+						carried++;
+					}
+					catch (System.Exception e)
+					{
+						Jotunn.Logger.LogWarning("[ChristmasParty] Could not carry over " + old.Section + " / " + old.Key + ": " + e.Message);
+					}
+				}
+				orphans.Remove(old);
+				dropped++;
+			}
+		}
+		finally
+		{
+			config.SaveOnConfigSet = saveOnSet;
+		}
+		if (dropped > 0)
+		{
+			config.Save();
+			Jotunn.Logger.LogInfo("[ChristmasParty] Carried " + carried + " setting(s) over from old section names in the config file.");
+		}
+	}
+
+	// A section's name without the number in front ("2 - Shape": Shape)
+	private static string SectionName(string section) => Regex.Replace(section ?? "", @"^\d+\s*-\s*", "");
+
+	private static int SectionNumber(string section)
+	{
+		Match match = Regex.Match(section ?? "", @"^(\d+)\s*-");
+		return match.Success ? int.Parse(match.Groups[1].Value) : -1;
+	}
+}

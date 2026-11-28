@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Local machine paths
+Environment.props
+
+# Release packages
+ChristmasParty/ThunderStore/
+*.zip
+*.log
+
+# Asset bundle (built from the Unity project)
+ChristmasParty/Resources/
