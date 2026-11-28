@@ -2,28 +2,28 @@ using Jotunn.Configs;
 using Jotunn.Entities;
 using Jotunn.Managers;
 using UnityEngine;
-using static ChristmasParty.PieceAssets;
+using static ChristmasCheer.PieceAssets;
 
-namespace ChristmasParty;
+namespace ChristmasCheer;
 
 internal static class AddPrefabs
 {
-	internal const string Category = "ChristmasParty";
+	internal const string Category = "ChristmasCheer";
 
 	public static void LoadPieces()
 	{
 		PieceAssets.Init();
-		ChristmasPartyPlugin.TryAddPiece(AddXmasLights01);
-		ChristmasPartyPlugin.TryAddPiece(AddXmasGates);
-		ChristmasPartyPlugin.TryAddPiece(AddXmasGarland);
-		ChristmasPartyPlugin.TryAddPiece(AddXmasCarousel);
-		ChristmasPartyPlugin.TryAddPiece(AddXmasGingerbreadHouse);
-		ChristmasPartyPlugin.TryAddPiece(AddXmasTree);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasLights01);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasGates);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasGarland);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasCarousel);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasGingerbreadHouse);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasTree);
 	}
 
 	public static void AddXmasLights01()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_lights_01");
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_lights_01");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_lights_01",
@@ -58,7 +58,7 @@ internal static class AddPrefabs
 
 	public static void AddXmasGates()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_gates");
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_gates");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_gates",
@@ -94,7 +94,7 @@ internal static class AddPrefabs
 
 	public static void AddXmasGarland()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_garland");
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_garland");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_garland",
@@ -129,7 +129,7 @@ internal static class AddPrefabs
 
 	public static void AddXmasCarousel()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_carousel");
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_carousel");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_carousel",
@@ -159,10 +159,10 @@ internal static class AddPrefabs
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
 		// Its music: a looping 3D sound, played by CarouselToggle while it runs
-		AudioClip music = ChristmasPartyPlugin.christmasBundle.LoadAsset<AudioClip>("Festive_Carousel_Waltz");
+		AudioClip music = ChristmasCheerPlugin.christmasBundle.LoadAsset<AudioClip>("Festive_Carousel_Waltz");
 		if (music == null)
 		{
-			Jotunn.Logger.LogWarning("[ChristmasParty] The carousel's music (Festive_Carousel_Waltz) is not in the asset bundle.");
+			Jotunn.Logger.LogWarning("[ChristmasCheer] The carousel's music (Festive_Carousel_Waltz) is not in the asset bundle.");
 		}
 		else
 		{
@@ -193,7 +193,7 @@ internal static class AddPrefabs
 
 	public static void AddXmasGingerbreadHouse()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_gingerbread_house");
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_gingerbread_house");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_gingerbread_house",
@@ -227,7 +227,7 @@ internal static class AddPrefabs
 
 	public static void AddXmasTree()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_tree");
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_tree");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_tree",

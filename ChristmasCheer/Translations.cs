@@ -10,7 +10,7 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 
-namespace ChristmasParty
+namespace ChristmasCheer
 {
     internal static class Translations
     {

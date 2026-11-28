@@ -1,7 +1,7 @@
 ![](https://imgup.uk/i/RlDzGrHb.png)
 
 
-# 🎄 Christmas Party
+# 🎄 Christmas Cheer
 
 TODO: describe the mod.
 <br>
@@ -29,7 +29,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 
 ## 🎚️ Configuration:
 
-Settings are in `BepInEx/config/MagicMike.ChristmasParty.cfg`, press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods, or edit them in r2modman/Gale/<a href="https://thunderstore.io/c/valheim/p/Azumatt/Official_BepInEx_ConfigurationManager/">Configuration Manager</a>.
+Settings are in `BepInEx/config/MagicMike.ChristmasCheer.cfg`, press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods, or edit them in r2modman/Gale/<a href="https://thunderstore.io/c/valheim/p/Azumatt/Official_BepInEx_ConfigurationManager/">Configuration Manager</a>.
 
 | Section | Setting | Default |
 |---|---|---|
@@ -46,7 +46,7 @@ For Nexus downloads you will need to install manually.
 
 ### Manual Install
 
-  * Un-zip and drag the `ChristmasParty` folder in your `BepInEx/plugins/` folder.
+  * Un-zip and drag the `ChristmasCheer` folder in your `BepInEx/plugins/` folder.
 
 <br>
 
@@ -66,7 +66,7 @@ For Nexus downloads you will need to install manually.
   * <a href="https://valheim.hexium.gg/mods/MagicMike/CoreWoodExtras">Corewood Extras</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/CorewoodFortified">Corewood Fortified</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ChestPreview">Chest Preview</a>
-  * <a href="https://valheim.hexium.gg/mods/MagicMike/ChristmasParty">Christmas Party</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/ChristmasCheer">Christmas Cheer</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/DestroyIt">Destroy It</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/EinherjarBodies">Einherjar Bodies</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots">Extra Inventory Slots</a>

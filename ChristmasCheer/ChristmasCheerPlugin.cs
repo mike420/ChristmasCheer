@@ -8,21 +8,21 @@ using Jotunn.Managers;
 using Jotunn.Utils;
 using UnityEngine;
 
-namespace ChristmasParty;
+namespace ChristmasCheer;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency("com.jotunn.jotunn", BepInDependency.DependencyFlags.HardDependency)]
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Major)]
-public class ChristmasPartyPlugin : BaseUnityPlugin
+public class ChristmasCheerPlugin : BaseUnityPlugin
 {
-	public const string PluginName = "ChristmasParty";
+	public const string PluginName = "ChristmasCheer";
 	public const string PluginVersion = "1.0.0";
 	public const string PluginAuthor = "MagicMike";
-	internal const string PluginGUID = "MagicMike.ChristmasParty";
+	internal const string PluginGUID = "MagicMike.ChristmasCheer";
 	internal const string PluginCopy = "Copyright © MagicMike 2026";
 	public const string PluginLink = "https://discord.gg/mnr36G6J4x";
 
-	public static ChristmasPartyPlugin plugininstance;
+	public static ChristmasCheerPlugin plugininstance;
 
 	public static AssetBundle christmasBundle;
 	public static string bundleName = "christmas_party";
@@ -53,7 +53,7 @@ public class ChristmasPartyPlugin : BaseUnityPlugin
 		if (MainConfig.modEnabled.Value)
 		{
 			LoadAssetBundles();
-			PrefabManager.OnVanillaPrefabsAvailable += LoadChristmasParty;
+			PrefabManager.OnVanillaPrefabsAvailable += LoadChristmasCheer;
 		}
 
 		harmony = Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), PluginGUID);
@@ -81,7 +81,7 @@ public class ChristmasPartyPlugin : BaseUnityPlugin
 		}
 	}
 
-	private void LoadChristmasParty()
+	private void LoadChristmasCheer()
 	{
 		try
 		{
@@ -92,11 +92,11 @@ public class ChristmasPartyPlugin : BaseUnityPlugin
 		}
 		catch (Exception ex)
 		{
-			Jotunn.Logger.LogError("Exception caught while loading ChristmasParty pieces: " + ex);
+			Jotunn.Logger.LogError("Exception caught while loading ChristmasCheer pieces: " + ex);
 		}
 		finally
 		{
-			PrefabManager.OnVanillaPrefabsAvailable -= LoadChristmasParty;
+			PrefabManager.OnVanillaPrefabsAvailable -= LoadChristmasCheer;
 		}
 	}
 

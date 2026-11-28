@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace ChristmasParty;
+namespace ChristmasCheer;
 
 public enum LightPattern
 {
@@ -132,7 +132,7 @@ internal class LightSet
 		}
 		if (bulbMaterials == 0)
 		{
-			Jotunn.Logger.LogWarning("[ChristmasParty] " + prefab.name + " has no bulb material to animate (light set \"" + Name + "\").");
+			Jotunn.Logger.LogWarning("[ChristmasCheer] " + prefab.name + " has no bulb material to animate (light set \"" + Name + "\").");
 		}
 		Draw(force: true);
 	}
@@ -179,7 +179,7 @@ internal class LightSet
 			}
 			catch (Exception e)
 			{
-				Jotunn.Logger.LogWarning("[ChristmasParty] Could not make the animated texture for " + emission.name + " (light set \"" + Name + "\"): " + e.Message);
+				Jotunn.Logger.LogWarning("[ChristmasCheer] Could not make the animated texture for " + emission.name + " (light set \"" + Name + "\"): " + e.Message);
 				texture = null;   // (its bulbs are left as they are)
 			}
 			_textures[key] = texture;

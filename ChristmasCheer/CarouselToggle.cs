@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ChristmasParty;
+namespace ChristmasCheer;
 
 /// <summary>
 /// Lets players start and stop the carousel from its hover text ([E] Start / Stop), like CoreWoodExtras' fish pond.

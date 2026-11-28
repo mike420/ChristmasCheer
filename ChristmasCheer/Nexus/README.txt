@@ -1,7 +1,7 @@
 [img]https://imgup.uk/i/RlDzGrHb.png[/img]
 
 
-[size=6][b]Christmas Party[/b][/size]
+[size=6][b]Christmas Cheer[/b][/size]
 
 TODO: describe the mod.
 
@@ -26,7 +26,7 @@ Thank you for your support, and happy gaming! ...... (A Paypal account is NOT re
 
 [size=5][b]Configuration[/b][/size]
 
-Settings are in [b]BepInEx/config/MagicMike.ChristmasParty.cfg[/b], press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods, or edit them in r2modman/Gale/[url=https://thunderstore.io/c/valheim/p/Azumatt/Official_BepInEx_ConfigurationManager/]Configuration Manager[/url].
+Settings are in [b]BepInEx/config/MagicMike.ChristmasCheer.cfg[/b], press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods, or edit them in r2modman/Gale/[url=https://thunderstore.io/c/valheim/p/Azumatt/Official_BepInEx_ConfigurationManager/]Configuration Manager[/url].
 
 General Settings [b]On[/b]
 [list]
@@ -44,7 +44,7 @@ For Nexus downloads you will need to install manually.
 [b]Manual Install[/b]
 
 [list]
-[*]Un-zip and drag the [b]ChristmasParty[/b] folder in your [b]BepInEx/plugins/[/b] folder.
+[*]Un-zip and drag the [b]ChristmasCheer[/b] folder in your [b]BepInEx/plugins/[/b] folder.
 [/list]
 
 
@@ -66,7 +66,7 @@ For Nexus downloads you will need to install manually.
 [*][url=https://valheim.hexium.gg/mods/MagicMike/CoreWoodExtras]Corewood Extras[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/CorewoodFortified]Corewood Fortified[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/ChestPreview]Chest Preview[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/ChristmasParty]Christmas Party[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/ChristmasCheer]Christmas Cheer[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/DestroyIt]Destroy It[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/EinherjarBodies]Einherjar Bodies[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots]Extra Inventory Slots[/url]

@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using BepInEx.Configuration;
 using Jotunn.Extensions;
 
-namespace ChristmasParty;
+namespace ChristmasCheer;
 
 internal static class MainConfig
 {
@@ -75,7 +75,7 @@ internal static class MainConfig
 		}
 		catch (System.Exception e)
 		{
-			Jotunn.Logger.LogWarning("[ChristmasParty] Could not look for settings under old section names: " + e.Message);
+			Jotunn.Logger.LogWarning("[ChristmasCheer] Could not look for settings under old section names: " + e.Message);
 			return;
 		}
 		if (orphans == null || orphans.Count == 0)
@@ -114,7 +114,7 @@ internal static class MainConfig
 					}
 					catch (System.Exception e)
 					{
-						Jotunn.Logger.LogWarning("[ChristmasParty] Could not carry over " + old.Section + " / " + old.Key + ": " + e.Message);
+						Jotunn.Logger.LogWarning("[ChristmasCheer] Could not carry over " + old.Section + " / " + old.Key + ": " + e.Message);
 					}
 				}
 				orphans.Remove(old);
@@ -128,7 +128,7 @@ internal static class MainConfig
 		if (dropped > 0)
 		{
 			config.Save();
-			Jotunn.Logger.LogInfo("[ChristmasParty] Tidied " + dropped + " old setting(s) out of the config file (" + carried + " carried over to their new section).");
+			Jotunn.Logger.LogInfo("[ChristmasCheer] Tidied " + dropped + " old setting(s) out of the config file (" + carried + " carried over to their new section).");
 		}
 	}
 

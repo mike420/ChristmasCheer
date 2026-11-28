@@ -9,9 +9,9 @@ obj/
 Environment.props
 
 # Release packages
-ChristmasParty/ThunderStore/
+ChristmasCheer/ThunderStore/
 *.zip
 *.log
 
 # Asset bundle (built from the Unity project)
-ChristmasParty/Resources/
+ChristmasCheer/Resources/

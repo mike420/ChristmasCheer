@@ -1,7 +1,7 @@
 using Jotunn.Managers;
 using UnityEngine;
 
-namespace ChristmasParty;
+namespace ChristmasCheer;
 
 internal static class PieceAssets
 {

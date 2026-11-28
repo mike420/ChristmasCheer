@@ -8,8 +8,8 @@
     <ProjectGuid>{295B28E0-3DFF-4DD0-8BA5-968F847A71B0}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>ChristmasParty</RootNamespace>
-    <AssemblyName>ChristmasParty</AssemblyName>
+    <RootNamespace>ChristmasCheer</RootNamespace>
+    <AssemblyName>ChristmasCheer</AssemblyName>
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <LangVersion>preview</LangVersion>
     <FileAlignment>512</FileAlignment>
@@ -49,7 +49,7 @@
     <Compile Include="Properties\IgnoreAccessModifiers.cs" />
     <Compile Include="AddPrefabs.cs" />
     <Compile Include="CarouselToggle.cs" />
-    <Compile Include="ChristmasPartyPlugin.cs" />
+    <Compile Include="ChristmasCheerPlugin.cs" />
     <Compile Include="PieceAssets.cs" />
     <Compile Include="MainConfig.cs" />
     <Compile Include="Translations.cs" />
@@ -62,10 +62,10 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\christmas_party" />
-    <EmbeddedResource Include="Assets\Translations\English\ChristmasParty.json">
+    <EmbeddedResource Include="Assets\Translations\English\ChristmasCheer.json">
       <LogicalName>translations/English.json</LogicalName>
     </EmbeddedResource>
-    <None Include="Assets\Translations\**\ChristmasParty.json" Exclude="Assets\Translations\English\ChristmasParty.json" />
+    <None Include="Assets\Translations\**\ChristmasCheer.json" Exclude="Assets\Translations\English\ChristmasCheer.json" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Package\icon.png" />
@@ -106,13 +106,13 @@
   </Target>
   <Target Name="CopyOutputDLL" AfterTargets="GetAssemblyVersion">
     <Error Text="DLL not found in target directory." Condition="!Exists('$(TargetDir)$(AssemblyName).dll')" />
-    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll" DestinationFolder="$(MOD_DEPLOYPATH)\ChristmasParty" OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll" DestinationFolder="$(MOD_DEPLOYPATH)\ChristmasCheer" OverwriteReadOnlyFiles="true" />
   </Target>
   <Target Name="CopyOutputAssets" AfterTargets="CopyOutputDLL">
     <ItemGroup>
-      <LanguageFiles Include="$(AssetsDir)\Translations\**\ChristmasParty.json" />
+      <LanguageFiles Include="$(AssetsDir)\Translations\**\ChristmasCheer.json" />
     </ItemGroup>
-    <Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(MOD_CONFIGPATH)\ChristmasParty\Translations\%(RecursiveDir)%(Filename)%(Extension)')" OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(MOD_CONFIGPATH)\ChristmasCheer\Translations\%(RecursiveDir)%(Filename)%(Extension)')" OverwriteReadOnlyFiles="true" />
   </Target>
   <UsingTask TaskName="WriteManifestFile" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll">
     <ParameterGroup>
@@ -155,7 +155,7 @@ System.IO.File.WriteAllText(ManifestFile, content);
     <Error Text="manifest.json not found in Package directory." Condition="!Exists('$(ProjectDir)Package\manifest.json')" />
     <Error Text="icon.png not found in Package directory. Please note that Thunderstore requires this image to be 256x256 in dimension" Condition="!Exists('$(ProjectDir)Package\icon.png')" />
     <ItemGroup>
-      <LanguageFiles Include="$(AssetsDir)\Translations\**\ChristmasParty.json" />
+      <LanguageFiles Include="$(AssetsDir)\Translations\**\ChristmasCheer.json" />
       <PluginFiles Include="$(TargetDir)$(AssemblyName).dll" Condition="Exists('$(TargetDir)$(AssemblyName).dll')" />
       <PackageFiles Include="$(ProjectDir)Package\CHANGELOG.md" Condition="Exists('$(ProjectDir)Package\CHANGELOG.md')" />
       <PackageFiles Include="$(ProjectDir)Package\README.md" Condition="Exists('$(ProjectDir)Package\README.md')" />
@@ -163,7 +163,7 @@ System.IO.File.WriteAllText(ManifestFile, content);
       <PackageFiles Include="$(ProjectDir)Package\icon.png" Condition="Exists('$(ProjectDir)Package\icon.png')" />
     </ItemGroup>
     <MakeDir Directories="$(ThunderPackage)" />
-    <Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(ThunderPackage)\config\ChristmasParty\Translations\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(ThunderPackage)\config\ChristmasCheer\Translations\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(ThunderPackage)\plugins" />
     <Copy SourceFiles="@(PackageFiles)" DestinationFolder="$(ThunderPackage)" />
     <ZipDirectory SourceDirectory="$(ThunderPackage)" DestinationFile="$(ProjectDir)ThunderStore\$(PackageName).zip" Overwrite="true" />
