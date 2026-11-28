@@ -13,19 +13,29 @@ internal static class MainConfig
 	public static ConfigEntry<LightPattern> lightsPattern;
 	public static ConfigEntry<float> lightsSpeed;
 	public static ConfigEntry<float> lightsBrightness;
+	public static ConfigEntry<LightPattern> gatesPattern;
+	public static ConfigEntry<float> gatesSpeed;
+	public static ConfigEntry<float> gatesBrightness;
 
 	public static void InitConfigs(ConfigFile config)
 	{
 		modEnabled = config.BindConfigInOrder("General Settings", "Enable Plugin", defaultValue: true, "Enable plugin.\n(A local setting, never synced from a server).\n", synced: false, sectionOrder: true, settingOrder: true);
 
-		lightsPattern = config.BindConfigInOrder("Christmas Lights", "Pattern", defaultValue: LightPattern.Combination, "How the Christmas lights change.\nSteady: always on.\nChase: a bright pulse runs along the string.\nColourWave: the colours move along the string.\nTwinkle: bulbs flick on and off at random.\nSlowGlow: bulbs slowly fade in and out in turn.\nFlash: every bulb blinks together.\nCombination: runs through all of them in turn.\nLocal setting.", synced: false, sectionOrder: true, settingOrder: true);
-		lightsSpeed = config.BindConfigInOrder("Christmas Lights", "Speed", defaultValue: 1f, "How fast the pattern runs (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
-		lightsBrightness = config.BindConfigInOrder("Christmas Lights", "Brightness", defaultValue: 1f, "How brightly the bulbs glow (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
+		BindLights(config, "Christmas Lights", "the Christmas lights", out lightsPattern, out lightsSpeed, out lightsBrightness);
+		BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed, out gatesBrightness);
 
 		// Decimal settings rounded (and kept in range) whichever editor sets them
 		MagicMike.ModSettings.ConfigRounding.RoundAll(config);
 
 		CarryOverOldSections(config);
+	}
+
+	// A light set's Pattern, Speed and Brightness settings, in their own section
+	private static void BindLights(ConfigFile config, string section, string what, out ConfigEntry<LightPattern> pattern, out ConfigEntry<float> speed, out ConfigEntry<float> brightness)
+	{
+		pattern = config.BindConfigInOrder(section, "Pattern", defaultValue: LightPattern.Combination, "How " + what + " change.\nSteady: always on.\nChase: a bright pulse runs along the lights.\nColourWave: the colours move along the lights.\nTwinkle: bulbs flick on and off at random.\nSlowGlow: bulbs slowly fade in and out in turn.\nFlash: every bulb blinks together.\nCombination: runs through all of them in turn.\nLocal setting.", synced: false, sectionOrder: true, settingOrder: true);
+		speed = config.BindConfigInOrder(section, "Speed", defaultValue: 1f, "How fast the pattern runs (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
+		brightness = config.BindConfigInOrder(section, "Brightness", defaultValue: 1f, "How brightly the bulbs glow (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
 	}
 	// Sections that were renamed: the new name, and the names it had before
 	private static readonly Dictionary<string, string[]> OldSections = new Dictionary<string, string[]>

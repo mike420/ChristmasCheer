@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BepInEx.Configuration;
 using UnityEngine;
 
 namespace ChristmasParty;
@@ -17,11 +18,37 @@ public enum LightPattern
 
 /// <summary>
 /// Animates the Christmas lights. Every bulb's UVs sit on one of five colour squares in the emission texture
-/// (red, yellow, blue, green, orange, repeating along the string), so each square is a group of bulbs. The lights'
-/// material is given a small texture made here, and the squares in it are redrawn as the pattern runs.
-/// The material is shared, so every placed string runs the same pattern in step.
+/// (red, yellow, blue, green, orange), so each square is a group of bulbs. Each <see cref="LightSet"/> (the string lights,
+/// the gates, ...) gives its pieces' bulbs a copy of their material with a small texture made here, and redraws the squares
+/// in it as its pattern runs, with its own settings. Every placed piece of a set runs the same pattern in step.
 /// </summary>
 internal static class XmasLights
+{
+	private static readonly Dictionary<string, LightSet> s_sets = new Dictionary<string, LightSet>();
+
+	/// <summary>The light set called <paramref name="name"/>, made with the given settings the first time it is asked for.</summary>
+	public static LightSet Set(string name, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed, ConfigEntry<float> brightness)
+	{
+		if (!s_sets.TryGetValue(name, out LightSet set))
+		{
+			s_sets[name] = set = new LightSet(name, pattern, speed, brightness);
+		}
+		return set;
+	}
+
+	internal static LightSet Find(string name) => name != null && s_sets.TryGetValue(name, out LightSet set) ? set : null;
+
+	/// <summary>Called every frame from the plugin.</summary>
+	public static void Tick()
+	{
+		foreach (LightSet set in s_sets.Values)
+		{
+			set.Tick();
+		}
+	}
+}
+
+internal class LightSet
 {
 	// The five bulb colours, as in StringLights_Emission.png
 	private static readonly Color[] Palette =
@@ -47,30 +74,49 @@ internal static class XmasLights
 	// Seconds each pattern runs for in Combination
 	private const float CombinationTime = 12f;
 
+	// The emission texture of the bulbs' material: only materials using it are animated
+	private const string BulbEmissionTexture = "StringLights_Emission";
+
 	private static readonly int EmissionMap = Shader.PropertyToID("_EmissionMap");
 	private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
-	private static readonly List<Material> s_materials = new List<Material>();
-	private static Texture2D s_texture;
-	private static Color32[] s_pixels;
-	private static readonly Color32[] s_last = new Color32[5];
-	private static float s_nextDraw;
-	private static int s_active;
-	private static float s_brightness = -1f;
-
-	private static readonly System.Random s_random = new System.Random();
-	private static readonly bool[] s_twinkleOn = new bool[5];
-	private static readonly float[] s_twinkleNext = new float[5];
-
 	private static bool HasGraphics => SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
 
-	/// <summary>Gives a lights prefab the animated emission texture, and counts its placed copies so the work stops when none are around.</summary>
-	public static void Setup(GameObject prefab)
+	public readonly string Name;
+	private readonly ConfigEntry<LightPattern> _pattern;
+	private readonly ConfigEntry<float> _speed;
+	private readonly ConfigEntry<float> _brightness;
+
+	// The set's copy of each bulb material it was given (the original is left as it is, as other sets may use it too)
+	private readonly Dictionary<Material, Material> _copies = new Dictionary<Material, Material>();
+	private Texture2D _texture;
+	private Color32[] _pixels;
+	private readonly Color32[] _last = new Color32[5];
+	private float _nextDraw;
+	private int _active;
+	private float _drawnBrightness = -1f;
+
+	private readonly System.Random _random = new System.Random();
+	private readonly bool[] _twinkleOn = new bool[5];
+	private readonly float[] _twinkleNext = new float[5];
+
+	public LightSet(string name, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed, ConfigEntry<float> brightness)
 	{
-		if (!prefab.GetComponent<XmasLightsInstance>())
+		Name = name;
+		_pattern = pattern;
+		_speed = speed;
+		_brightness = brightness;
+	}
+
+	/// <summary>Gives the bulbs on a prefab this set's animated material, and counts its placed copies so the work stops when none are around.</summary>
+	public void Setup(GameObject prefab)
+	{
+		XmasLightsInstance instance = prefab.GetComponent<XmasLightsInstance>();
+		if (!instance)
 		{
-			prefab.AddComponent<XmasLightsInstance>();
+			instance = prefab.AddComponent<XmasLightsInstance>();
 		}
+		instance.setName = Name;
 		if (!HasGraphics)
 		{
 			return;
@@ -78,77 +124,101 @@ internal static class XmasLights
 		CreateTexture();
 		foreach (Renderer renderer in prefab.GetComponentsInChildren<Renderer>(true))
 		{
-			foreach (Material material in renderer.sharedMaterials)
+			Material[] materials = renderer.sharedMaterials;
+			bool changed = false;
+			for (int i = 0; i < materials.Length; i++)
 			{
-				// Only the bulbs' material: one that already glows from an emission texture. Other parts (like the wooden
-				// anchors) use the Standard shader too, so they have an emission slot, but it is off and empty.
-				if (material != null && !s_materials.Contains(material) && material.HasProperty(EmissionMap)
-					&& material.IsKeywordEnabled("_EMISSION") && material.GetTexture(EmissionMap) != null)
+				Material copy = CopyOf(materials[i]);
+				if (copy != null)
 				{
-					material.SetTexture(EmissionMap, s_texture);
-					s_materials.Add(material);
+					materials[i] = copy;
+					changed = true;
 				}
 			}
+			if (changed)
+			{
+				renderer.sharedMaterials = materials;
+			}
 		}
-		s_brightness = -1f;
+		_drawnBrightness = -1f;
 		Draw(force: true);
 	}
 
-	private static void CreateTexture()
+	/// <summary>This set's copy of a bulb material, or null if it isn't one.</summary>
+	private Material CopyOf(Material material)
 	{
-		if (s_texture != null)
+		// Only the bulbs' material: the one that glows from the bulb colour squares (StringLights_Emission.png). Other parts
+		// can have emission of their own (the gate's material glows from its own texture), and those are left as they are.
+		if (material == null || !material.HasProperty(EmissionMap))
+		{
+			return null;
+		}
+		Texture emission = material.GetTexture(EmissionMap);
+		if (emission == null || emission.name != BulbEmissionTexture)
+		{
+			return null;
+		}
+		if (!_copies.TryGetValue(material, out Material copy))
+		{
+			copy = new Material(material) { name = material.name + " (" + Name + ")" };
+			copy.SetTexture(EmissionMap, _texture);
+			_copies[material] = copy;
+		}
+		return copy;
+	}
+
+	private void CreateTexture()
+	{
+		if (_texture != null)
 		{
 			return;
 		}
-		s_texture = new Texture2D(Size, Size, TextureFormat.RGBA32, mipChain: false)
+		_texture = new Texture2D(Size, Size, TextureFormat.RGBA32, mipChain: false)
 		{
-			name = "mm_xmas_lights_emission",
+			name = "mm_xmas_lights_emission (" + Name + ")",
 			filterMode = FilterMode.Point,
 			wrapMode = TextureWrapMode.Clamp
 		};
-		s_pixels = new Color32[Size * Size];
-		for (int i = 0; i < s_pixels.Length; i++)
+		_pixels = new Color32[Size * Size];
+		for (int i = 0; i < _pixels.Length; i++)
 		{
-			s_pixels[i] = new Color32(0, 0, 0, 255);
+			_pixels[i] = new Color32(0, 0, 0, 255);
 		}
 	}
 
-	internal static void Added() => s_active++;
-	internal static void Removed() => s_active = Math.Max(0, s_active - 1);
+	internal void Added() => _active++;
+	internal void Removed() => _active = Math.Max(0, _active - 1);
 
-	/// <summary>Called every frame from the plugin.</summary>
-	public static void Tick()
+	public void Tick()
 	{
-		if (s_texture == null || s_active == 0 || Time.time < s_nextDraw)
+		if (_texture == null || _active == 0 || Time.time < _nextDraw)
 		{
 			return;
 		}
-		s_nextDraw = Time.time + Interval;
+		_nextDraw = Time.time + Interval;
 		Draw(force: false);
 	}
 
-	private static void Draw(bool force)
+	private void Draw(bool force)
 	{
-		if (s_texture == null)
+		if (_texture == null)
 		{
 			return;
 		}
 
-		float brightness = MainConfig.lightsBrightness.Value;
-		if (brightness != s_brightness)
+		float brightness = _brightness.Value;
+		if (brightness != _drawnBrightness)
 		{
-			s_brightness = brightness;
-			foreach (Material material in s_materials)
+			_drawnBrightness = brightness;
+			foreach (Material copy in _copies.Values)
 			{
-				if (material != null)
-				{
-					material.SetColor(EmissionColor, Color.white * brightness);
-				}
+				copy.SetColor(EmissionColor, Color.white * brightness);
 			}
 		}
 
-		float t = Time.time * MainConfig.lightsSpeed.Value;
-		LightPattern pattern = MainConfig.lightsPattern.Value;
+		float speed = Mathf.Max(0.01f, _speed.Value);
+		float t = Time.time * speed;
+		LightPattern pattern = _pattern.Value;
 		if (pattern == LightPattern.Combination)
 		{
 			int count = (int)LightPattern.Combination - 1;   // every pattern but Steady and Combination
@@ -158,33 +228,33 @@ internal static class XmasLights
 		bool changed = force;
 		for (int g = 0; g < Groups; g++)
 		{
-			Level(pattern, g, t, out int colour, out float level);
+			Level(pattern, g, t, speed, out int colour, out float level);
 			Color c = Palette[colour] * Mathf.Lerp(OffLevel, 1f, Mathf.Clamp01(level));
 			c.a = 1f;
 			Color32 c32 = c;
-			if (!changed && c32.r == s_last[g].r && c32.g == s_last[g].g && c32.b == s_last[g].b)
+			if (!changed && c32.r == _last[g].r && c32.g == _last[g].g && c32.b == _last[g].b)
 			{
 				continue;
 			}
 			changed = true;
-			s_last[g] = c32;
+			_last[g] = c32;
 			for (int y = SquareY0; y < SquareY1; y++)
 			{
 				for (int x = SquareX[g, 0]; x < SquareX[g, 1]; x++)
 				{
-					s_pixels[y * Size + x] = c32;
+					_pixels[y * Size + x] = c32;
 				}
 			}
 		}
 		if (changed)
 		{
-			s_texture.SetPixels32(s_pixels);
-			s_texture.Apply(updateMipmaps: false);
+			_texture.SetPixels32(_pixels);
+			_texture.Apply(updateMipmaps: false);
 		}
 	}
 
 	/// <summary>The colour (an index into the palette) and brightness (0-1) of bulb group <paramref name="g"/> at time <paramref name="t"/>.</summary>
-	private static void Level(LightPattern pattern, int g, float t, out int colour, out float level)
+	private void Level(LightPattern pattern, int g, float t, float speed, out int colour, out float level)
 	{
 		colour = g;
 		level = 1f;
@@ -204,12 +274,12 @@ internal static class XmasLights
 				break;
 			case LightPattern.Twinkle:
 				// Each group flicks on and off at random
-				if (Time.time >= s_twinkleNext[g])
+				if (Time.time >= _twinkleNext[g])
 				{
-					s_twinkleOn[g] = s_random.NextDouble() < 0.7;
-					s_twinkleNext[g] = Time.time + (0.15f + (float)s_random.NextDouble() * 0.6f) / MainConfig.lightsSpeed.Value;
+					_twinkleOn[g] = _random.NextDouble() < 0.7;
+					_twinkleNext[g] = Time.time + (0.15f + (float)_random.NextDouble() * 0.6f) / speed;
 				}
-				level = s_twinkleOn[g] ? 1f : 0f;
+				level = _twinkleOn[g] ? 1f : 0f;
 				break;
 			case LightPattern.SlowGlow:
 				// Each group slowly fades in and out, a little behind the one before it
@@ -223,9 +293,23 @@ internal static class XmasLights
 	}
 }
 
-/// <summary>On each placed (or ghost) copy of a lights piece, so the lights are only animated while some are loaded.</summary>
+/// <summary>On each placed (or ghost) copy of a lights piece, so a light set is only animated while some of its pieces are loaded.</summary>
 internal class XmasLightsInstance : MonoBehaviour
 {
-	private void OnEnable() => XmasLights.Added();
-	private void OnDisable() => XmasLights.Removed();
+	// Which light set the piece belongs to (public so it is copied to each placed copy of the prefab)
+	public string setName;
+
+	private LightSet _set;
+
+	private void OnEnable()
+	{
+		_set = XmasLights.Find(setName);
+		_set?.Added();
+	}
+
+	private void OnDisable()
+	{
+		_set?.Removed();
+		_set = null;
+	}
 }

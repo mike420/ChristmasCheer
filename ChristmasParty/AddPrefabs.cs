@@ -9,17 +9,17 @@ namespace ChristmasParty;
 internal static class AddPrefabs
 {
 	internal const string Category = "ChristmasParty";
-	internal const string XmasLights01PrefabName = "mm_xmas_lights_01";
 
 	public static void LoadPieces()
 	{
 		PieceAssets.Init();
 		ChristmasPartyPlugin.TryAddPiece(AddXmasLights01);
+		ChristmasPartyPlugin.TryAddPiece(AddXmasGates);
 	}
 
 	public static void AddXmasLights01()
 	{
-		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>(XmasLights01PrefabName);
+		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_lights_01");
 		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
 		{
 			Name = "$piece_xmas_lights_01",
@@ -27,19 +27,19 @@ internal static class AddPrefabs
 			CraftingStation = "piece_workbench",
 			PieceTable = "_HammerPieceTable",
 			Category = Category,
-			Usage = new[] { PieceUsages.Building },
+			Usage = new[] { PieceUsages.Lighting },
 			Requirements = new RequirementConfig[2]
 			{
 				new RequirementConfig
 				{
 					Item = "Resin",
-					Amount = 2,
+					Amount = 10,
 					Recover = true
 				},
 				new RequirementConfig
 				{
 					Item = "Wood",
-					Amount = 1,
+					Amount = 2,
 					Recover = true
 				}
 			}
@@ -48,7 +48,43 @@ internal static class AddPrefabs
 		WearNTear component = gameObject.GetComponent<WearNTear>();
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
-		XmasLights.Setup(gameObject);
+		XmasLights.Set("lights", MainConfig.lightsPattern, MainConfig.lightsSpeed, MainConfig.lightsBrightness).Setup(gameObject);
+		PieceManager.Instance.AddPiece(customPiece);
+	}
+
+	public static void AddXmasGates()
+	{
+		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_gates");
+		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
+		{
+			Name = "$piece_xmas_gates",
+			Description = "$piece_xmas_gates_description",
+			CraftingStation = "piece_workbench",
+			PieceTable = "_HammerPieceTable",
+			Category = Category,
+			Usage = new[] { PieceUsages.Lighting },
+			Requirements = new RequirementConfig[2]
+			{
+				new RequirementConfig
+				{
+					Item = "Resin",
+					Amount = 20,
+					Recover = true
+				},
+				new RequirementConfig
+				{
+					Item = "Wood",
+					Amount = 10,
+					Recover = true
+				}
+			}
+		});
+		gameObject.GetComponent<Piece>().m_placeEffect = buildWood;
+		WearNTear component = gameObject.GetComponent<WearNTear>();
+		component.m_destroyedEffect = breakWood;
+		component.m_hitEffect = hitWood;
+		// Both posts' lights are one set, with their own settings
+		XmasLights.Set("gates", MainConfig.gatesPattern, MainConfig.gatesSpeed, MainConfig.gatesBrightness).Setup(gameObject);
 		PieceManager.Instance.AddPiece(customPiece);
 	}
 }
