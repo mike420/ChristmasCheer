@@ -1,3 +1,6 @@
+[img]https://imgup.uk/i/RlDzGrHb.png[/img]
+
+
 [size=6][b]Christmas Party[/b][/size]
 
 TODO: describe the mod.
@@ -12,14 +15,6 @@ Even £1 or $1 would be greatly appreciated and would help more than you might t
 Thank you for your support, and happy gaming! ...... (A Paypal account is NOT required!)
 
 [url=https://www.paypal.com/donate/?hosted_button_id=BN8HEWHRMAREU][img]https://imgup.uk/i/n7Sg7WK9.png[/img][/url]
-
-
-[size=5][b]Recommended Plugins[/b][/size]
-
-[list]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/ValheimSkies]Valheim Skies[/url]
-[*][url=https://valheim.hexium.gg/mods/Ivvty/WeatherOverhaul]Weather Overhaul[/url]
-[/list]
 
 
 [size=5][b]Features[/b][/size]

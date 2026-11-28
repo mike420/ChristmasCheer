@@ -17,6 +17,7 @@ internal static class AddPrefabs
 		ChristmasPartyPlugin.TryAddPiece(AddXmasGates);
 		ChristmasPartyPlugin.TryAddPiece(AddXmasGarland);
 		ChristmasPartyPlugin.TryAddPiece(AddXmasCarousel);
+		ChristmasPartyPlugin.TryAddPiece(AddXmasGingerbreadHouse);
 	}
 
 	public static void AddXmasLights01()
@@ -186,6 +187,40 @@ internal static class AddPrefabs
 		{
 			gameObject.AddComponent<CarouselToggle>();
 		}
+		PieceManager.Instance.AddPiece(customPiece);
+	}
+
+	public static void AddXmasGingerbreadHouse()
+	{
+		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_gingerbread_house");
+		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
+		{
+			Name = "$piece_xmas_gingerbread_house",
+			Description = "$piece_xmas_gingerbread_house_description",
+			CraftingStation = "piece_workbench",
+			PieceTable = "_HammerPieceTable",
+			Category = Category,
+			Usage = new[] { PieceUsages.Building },
+			Requirements = new RequirementConfig[2]
+			{
+				new RequirementConfig
+				{
+					Item = "Wood",
+					Amount = 20,
+					Recover = true
+				},
+				new RequirementConfig
+				{
+					Item = "Resin",
+					Amount = 10,
+					Recover = true
+				}
+			}
+		});
+		gameObject.GetComponent<Piece>().m_placeEffect = buildWood;
+		WearNTear component = gameObject.GetComponent<WearNTear>();
+		component.m_destroyedEffect = breakWood;
+		component.m_hitEffect = hitWood;
 		PieceManager.Instance.AddPiece(customPiece);
 	}
 }

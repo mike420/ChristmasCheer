@@ -1,3 +1,6 @@
+![](https://imgup.uk/i/RlDzGrHb.png)
+
+
 # 🎄 Christmas Party
 
 TODO: describe the mod.
@@ -17,13 +20,6 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 <br>
 <br>
 
-
-## ✅ Recommended Plugins:
-
-  * <a href="https://valheim.hexium.gg/mods/MagicMike/ValheimSkies">Valheim Skies</a>
-  * <a href="https://valheim.hexium.gg/mods/Ivvty/WeatherOverhaul">Weather Overhaul</a>
-  
-<br>
 
 ## ⭐ Features:
 
