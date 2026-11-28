@@ -48,6 +48,7 @@ internal static class AddPrefabs
 		WearNTear component = gameObject.GetComponent<WearNTear>();
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
+		XmasLights.Setup(gameObject);
 		PieceManager.Instance.AddPiece(customPiece);
 	}
 }

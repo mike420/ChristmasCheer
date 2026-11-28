@@ -101,6 +101,7 @@ public class ChristmasPartyPlugin : BaseUnityPlugin
 	private void Update()
 	{
 		Translations.Tick();
+		XmasLights.Tick();
 	}
 
 	private void OnDestroy()

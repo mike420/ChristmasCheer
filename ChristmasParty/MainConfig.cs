@@ -10,10 +10,17 @@ namespace ChristmasParty;
 internal static class MainConfig
 {
 	public static ConfigEntry<bool> modEnabled;
+	public static ConfigEntry<LightPattern> lightsPattern;
+	public static ConfigEntry<float> lightsSpeed;
+	public static ConfigEntry<float> lightsBrightness;
 
 	public static void InitConfigs(ConfigFile config)
 	{
 		modEnabled = config.BindConfigInOrder("General Settings", "Enable Plugin", defaultValue: true, "Enable plugin.\n(A local setting, never synced from a server).\n", synced: false, sectionOrder: true, settingOrder: true);
+
+		lightsPattern = config.BindConfigInOrder("Christmas Lights", "Pattern", defaultValue: LightPattern.Combination, "How the Christmas lights change.\nSteady: always on.\nChase: a bright pulse runs along the string.\nColourWave: the colours move along the string.\nTwinkle: bulbs flick on and off at random.\nSlowGlow: bulbs slowly fade in and out in turn.\nFlash: every bulb blinks together.\nCombination: runs through all of them in turn.\nLocal setting.", synced: false, sectionOrder: true, settingOrder: true);
+		lightsSpeed = config.BindConfigInOrder("Christmas Lights", "Speed", defaultValue: 1f, "How fast the pattern runs (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
+		lightsBrightness = config.BindConfigInOrder("Christmas Lights", "Brightness", defaultValue: 1f, "How brightly the bulbs glow (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
 
 		// Decimal settings rounded (and kept in range) whichever editor sets them
 		MagicMike.ModSettings.ConfigRounding.RoundAll(config);

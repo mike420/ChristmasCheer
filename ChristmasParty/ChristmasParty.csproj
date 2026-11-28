@@ -52,6 +52,7 @@
     <Compile Include="PieceAssets.cs" />
     <Compile Include="MainConfig.cs" />
     <Compile Include="Translations.cs" />
+    <Compile Include="XmasLights.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\Shared\ModSettings\*.cs">
