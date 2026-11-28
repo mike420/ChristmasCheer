@@ -19,6 +19,8 @@ internal static class MainConfig
 	public static ConfigEntry<LightPattern> carouselPattern;
 	public static ConfigEntry<float> carouselSpeed;
 	public static ConfigEntry<float> carouselMusicVolume;
+	public static ConfigEntry<LightPattern> treePattern;
+	public static ConfigEntry<float> treeSpeed;
 
 	public static void InitConfigs(ConfigFile config)
 	{
@@ -30,6 +32,8 @@ internal static class MainConfig
 
 		BindLights(config, "Christmas Carousel", "the lights on the Christmas carousel", out carouselPattern, out carouselSpeed);
 		carouselMusicVolume = config.BindConfigInOrder("Christmas Carousel", "Music Volume", defaultValue: 0.8f, "Volume of the music a running carousel plays, from 0 (off) to 1 (full). Follows the game's ambient volume too. Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0f, 1f));
+
+		BindLights(config, "Christmas Tree", "the lights on the Christmas tree", out treePattern, out treeSpeed);
 
 		// Decimal settings rounded (and kept in range) whichever editor sets them
 		MagicMike.ModSettings.ConfigRounding.RoundAll(config);
