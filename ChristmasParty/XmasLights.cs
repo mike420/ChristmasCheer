@@ -27,11 +27,11 @@ internal static class XmasLights
 	private static readonly Dictionary<string, LightSet> s_sets = new Dictionary<string, LightSet>();
 
 	/// <summary>The light set called <paramref name="name"/>, made with the given settings the first time it is asked for.</summary>
-	public static LightSet Set(string name, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed, ConfigEntry<float> brightness)
+	public static LightSet Set(string name, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed)
 	{
 		if (!s_sets.TryGetValue(name, out LightSet set))
 		{
-			s_sets[name] = set = new LightSet(name, pattern, speed, brightness);
+			s_sets[name] = set = new LightSet(name, pattern, speed);
 		}
 		return set;
 	}
@@ -74,18 +74,20 @@ internal class LightSet
 	// Seconds each pattern runs for in Combination
 	private const float CombinationTime = 12f;
 
-	// The emission texture of the bulbs' material: only materials using it are animated
-	private const string BulbEmissionTexture = "StringLights_Emission";
+	// The bulbs' emission textures (all with the same colour square layout): only materials glowing from one are animated
+	private static readonly HashSet<string> BulbEmissionTextures = new HashSet<string>
+	{
+		"StringLights_Emission",
+		"garland_lights_e",
+	};
 
 	private static readonly int EmissionMap = Shader.PropertyToID("_EmissionMap");
-	private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
 	private static bool HasGraphics => SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
 
 	public readonly string Name;
 	private readonly ConfigEntry<LightPattern> _pattern;
 	private readonly ConfigEntry<float> _speed;
-	private readonly ConfigEntry<float> _brightness;
 
 	// The set's copy of each bulb material it was given (the original is left as it is, as other sets may use it too)
 	private readonly Dictionary<Material, Material> _copies = new Dictionary<Material, Material>();
@@ -94,18 +96,16 @@ internal class LightSet
 	private readonly Color32[] _last = new Color32[5];
 	private float _nextDraw;
 	private int _active;
-	private float _drawnBrightness = -1f;
 
 	private readonly System.Random _random = new System.Random();
 	private readonly bool[] _twinkleOn = new bool[5];
 	private readonly float[] _twinkleNext = new float[5];
 
-	public LightSet(string name, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed, ConfigEntry<float> brightness)
+	public LightSet(string name, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed)
 	{
 		Name = name;
 		_pattern = pattern;
 		_speed = speed;
-		_brightness = brightness;
 	}
 
 	/// <summary>Gives the bulbs on a prefab this set's animated material, and counts its placed copies so the work stops when none are around.</summary>
@@ -140,21 +140,21 @@ internal class LightSet
 				renderer.sharedMaterials = materials;
 			}
 		}
-		_drawnBrightness = -1f;
 		Draw(force: true);
 	}
 
 	/// <summary>This set's copy of a bulb material, or null if it isn't one.</summary>
 	private Material CopyOf(Material material)
 	{
-		// Only the bulbs' material: the one that glows from the bulb colour squares (StringLights_Emission.png). Other parts
-		// can have emission of their own (the gate's material glows from its own texture), and those are left as they are.
-		if (material == null || !material.HasProperty(EmissionMap))
+		// Only the bulbs' material: one glowing from a bulb colour square texture. Other parts can glow from textures of their
+		// own (the gate's material), or have a bulb texture in their emission slot with emission off (the garland's leaves),
+		// and those are left as they are.
+		if (material == null || !material.HasProperty(EmissionMap) || !material.IsKeywordEnabled("_EMISSION"))
 		{
 			return null;
 		}
 		Texture emission = material.GetTexture(EmissionMap);
-		if (emission == null || emission.name != BulbEmissionTexture)
+		if (emission == null || !BulbEmissionTextures.Contains(emission.name))
 		{
 			return null;
 		}
@@ -204,16 +204,6 @@ internal class LightSet
 		if (_texture == null)
 		{
 			return;
-		}
-
-		float brightness = _brightness.Value;
-		if (brightness != _drawnBrightness)
-		{
-			_drawnBrightness = brightness;
-			foreach (Material copy in _copies.Values)
-			{
-				copy.SetColor(EmissionColor, Color.white * brightness);
-			}
 		}
 
 		float speed = Mathf.Max(0.01f, _speed.Value);

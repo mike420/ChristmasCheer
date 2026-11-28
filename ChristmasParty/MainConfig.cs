@@ -12,17 +12,18 @@ internal static class MainConfig
 	public static ConfigEntry<bool> modEnabled;
 	public static ConfigEntry<LightPattern> lightsPattern;
 	public static ConfigEntry<float> lightsSpeed;
-	public static ConfigEntry<float> lightsBrightness;
 	public static ConfigEntry<LightPattern> gatesPattern;
 	public static ConfigEntry<float> gatesSpeed;
-	public static ConfigEntry<float> gatesBrightness;
+	public static ConfigEntry<LightPattern> garlandPattern;
+	public static ConfigEntry<float> garlandSpeed;
 
 	public static void InitConfigs(ConfigFile config)
 	{
 		modEnabled = config.BindConfigInOrder("General Settings", "Enable Plugin", defaultValue: true, "Enable plugin.\n(A local setting, never synced from a server).\n", synced: false, sectionOrder: true, settingOrder: true);
 
-		BindLights(config, "Christmas Lights", "the Christmas lights", out lightsPattern, out lightsSpeed, out lightsBrightness);
-		BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed, out gatesBrightness);
+		BindLights(config, "Christmas Lights", "the Christmas lights", out lightsPattern, out lightsSpeed);
+		BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
+		BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
 
 		// Decimal settings rounded (and kept in range) whichever editor sets them
 		MagicMike.ModSettings.ConfigRounding.RoundAll(config);
@@ -30,16 +31,22 @@ internal static class MainConfig
 		CarryOverOldSections(config);
 	}
 
-	// A light set's Pattern, Speed and Brightness settings, in their own section
-	private static void BindLights(ConfigFile config, string section, string what, out ConfigEntry<LightPattern> pattern, out ConfigEntry<float> speed, out ConfigEntry<float> brightness)
+	// A light set's Pattern and Speed settings, in their own section
+	private static void BindLights(ConfigFile config, string section, string what, out ConfigEntry<LightPattern> pattern, out ConfigEntry<float> speed)
 	{
 		pattern = config.BindConfigInOrder(section, "Pattern", defaultValue: LightPattern.Combination, "How " + what + " change.\nSteady: always on.\nChase: a bright pulse runs along the lights.\nColourWave: the colours move along the lights.\nTwinkle: bulbs flick on and off at random.\nSlowGlow: bulbs slowly fade in and out in turn.\nFlash: every bulb blinks together.\nCombination: runs through all of them in turn.\nLocal setting.", synced: false, sectionOrder: true, settingOrder: true);
 		speed = config.BindConfigInOrder(section, "Speed", defaultValue: 1f, "How fast the pattern runs (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
-		brightness = config.BindConfigInOrder(section, "Brightness", defaultValue: 1f, "How brightly the bulbs glow (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
 	}
 	// Sections that were renamed: the new name, and the names it had before
 	private static readonly Dictionary<string, string[]> OldSections = new Dictionary<string, string[]>
 	{
+	};
+
+	// Settings that were removed (section name without its number, setting): taken out of the config file
+	private static readonly HashSet<(string Section, string Key)> RemovedSettings = new HashSet<(string, string)>
+	{
+		("Christmas Lights", "Brightness"),
+		("Christmas Gates", "Brightness"),
 	};
 
 	/// <summary>
@@ -76,6 +83,12 @@ internal static class MainConfig
 			foreach (ConfigDefinition old in orphans.Keys.OrderByDescending(d => SectionNumber(d.Section)).ToList())
 			{
 				string oldName = SectionName(old.Section);
+				if (RemovedSettings.Contains((oldName, old.Key)))
+				{
+					orphans.Remove(old);
+					dropped++;
+					continue;
+				}
 				ConfigEntryBase entry = ((IDictionary<ConfigDefinition, ConfigEntryBase>)config).Values.FirstOrDefault(e => e.Definition.Key == old.Key && e.Definition.Section != old.Section
 					&& (SectionName(e.Definition.Section) == oldName || OldSections.TryGetValue(SectionName(e.Definition.Section), out string[] before) && before.Contains(oldName)));
 				if (entry == null)
