@@ -4,5 +4,9 @@
   "piece_xmas_gates": "Portail de Noël",
   "piece_xmas_gates_description": "Une paire de piliers de portail entourés de guirlandes lumineuses de Noël.",
   "piece_xmas_garland": "Guirlande de sapin de Noël",
-  "piece_xmas_garland_description": "Une guirlande de sapin festive ornée de lumières de Noël."
+  "piece_xmas_garland_description": "Une guirlande de sapin festive ornée de lumières de Noël.",
+  "piece_xmas_carousel": "Manège de Noël",
+  "piece_xmas_carousel_description": "Un manège festif de rennes et d'un traîneau rempli de cadeaux, qui tourne sans fin.",
+  "text_xmas_carousel_start": "Démarrer",
+  "text_xmas_carousel_stop": "Arrêter"
 }

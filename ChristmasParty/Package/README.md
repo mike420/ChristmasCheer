@@ -55,6 +55,13 @@ For Nexus downloads you will need to install manually.
 <br>
 
 
+## 📜 Credits:
+
+  * Carousel model: "<a href="https://sketchfab.com/3d-models/christmas-carousel-fa6e353954f8424f9f466571d8ae949e">Christmas Carousel</a>" by <a href="https://sketchfab.com/SkyeSladeUT">SkyeSladeUT</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (rescaled, parts renamed and a few faces fixed for Valheim)
+  * Carousel music: "Festive Carousel Waltz" from <a href="https://stocktune.com/free-music/festive-carousel-waltz-153157-101011">StockTune</a>
+
+<br>
+
 ## 💥 Plugins Created by Magic Mike:
   * <a href="https://valheim.hexium.gg/mods/MagicMike/AuroraBorealis">Aurora Borealis</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/BetterBuildMenu">Better Build Menu</a>

@@ -16,6 +16,7 @@ internal static class MainConfig
 	public static ConfigEntry<float> gatesSpeed;
 	public static ConfigEntry<LightPattern> garlandPattern;
 	public static ConfigEntry<float> garlandSpeed;
+	public static ConfigEntry<float> carouselMusicVolume;
 
 	public static void InitConfigs(ConfigFile config)
 	{
@@ -24,6 +25,8 @@ internal static class MainConfig
 		BindLights(config, "Christmas Lights", "the Christmas lights", out lightsPattern, out lightsSpeed);
 		BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
 		BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
+
+		carouselMusicVolume = config.BindConfigInOrder("Christmas Carousel", "Music Volume", defaultValue: 0.8f, "Volume of the music a running carousel plays, from 0 (off) to 1 (full). Follows the game's ambient volume too. Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0f, 1f));
 
 		// Decimal settings rounded (and kept in range) whichever editor sets them
 		MagicMike.ModSettings.ConfigRounding.RoundAll(config);
@@ -118,7 +121,7 @@ internal static class MainConfig
 		if (dropped > 0)
 		{
 			config.Save();
-			Jotunn.Logger.LogInfo("[ChristmasParty] Carried " + carried + " setting(s) over from old section names in the config file.");
+			Jotunn.Logger.LogInfo("[ChristmasParty] Tidied " + dropped + " old setting(s) out of the config file (" + carried + " carried over to their new section).");
 		}
 	}
 

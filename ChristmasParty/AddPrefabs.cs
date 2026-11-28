@@ -16,6 +16,7 @@ internal static class AddPrefabs
 		ChristmasPartyPlugin.TryAddPiece(AddXmasLights01);
 		ChristmasPartyPlugin.TryAddPiece(AddXmasGates);
 		ChristmasPartyPlugin.TryAddPiece(AddXmasGarland);
+		ChristmasPartyPlugin.TryAddPiece(AddXmasCarousel);
 	}
 
 	public static void AddXmasLights01()
@@ -63,7 +64,7 @@ internal static class AddPrefabs
 			CraftingStation = "piece_workbench",
 			PieceTable = "_HammerPieceTable",
 			Category = Category,
-			Usage = new[] { PieceUsages.Lighting },
+			Usage = new[] { PieceUsages.Building, PieceUsages.Lighting },
 			Requirements = new RequirementConfig[2]
 			{
 				new RequirementConfig
@@ -121,6 +122,68 @@ internal static class AddPrefabs
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
 		XmasLights.Set("garland", MainConfig.garlandPattern, MainConfig.garlandSpeed).Setup(gameObject);
+		PieceManager.Instance.AddPiece(customPiece);
+	}
+
+	public static void AddXmasCarousel()
+	{
+		GameObject gameObject = ChristmasPartyPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_carousel");
+		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
+		{
+			Name = "$piece_xmas_carousel",
+			Description = "$piece_xmas_carousel_description",
+			CraftingStation = "piece_workbench",
+			PieceTable = "_HammerPieceTable",
+			Category = Category,
+			Usage = new[] { PieceUsages.Building },
+			Requirements = new RequirementConfig[2]
+			{
+				new RequirementConfig
+				{
+					Item = "Wood",
+					Amount = 40,
+					Recover = true
+				},
+				new RequirementConfig
+				{
+					Item = "Resin",
+					Amount = 20,
+					Recover = true
+				}
+			}
+		});
+		gameObject.GetComponent<Piece>().m_placeEffect = buildWood;
+		WearNTear component = gameObject.GetComponent<WearNTear>();
+		component.m_destroyedEffect = breakWood;
+		component.m_hitEffect = hitWood;
+		// Its music: a looping 3D sound, played by CarouselToggle while it runs
+		AudioClip music = ChristmasPartyPlugin.christmasBundle.LoadAsset<AudioClip>("Festive_Carousel_Waltz");
+		if (music == null)
+		{
+			Jotunn.Logger.LogWarning("[ChristmasParty] The carousel's music (Festive_Carousel_Waltz) is not in the asset bundle.");
+		}
+		else
+		{
+			AudioSource source = gameObject.GetComponent<AudioSource>();
+			if (!source)
+			{
+				source = gameObject.AddComponent<AudioSource>();
+			}
+			source.clip = music;
+			source.loop = true;
+			source.playOnAwake = false;
+			source.spatialBlend = 1f;   // heard from the carousel, fading with distance
+			source.rolloffMode = AudioRolloffMode.Linear;
+			source.minDistance = 6f;
+			source.maxDistance = 35f;
+			source.dopplerLevel = 0f;
+			source.volume = MainConfig.carouselMusicVolume.Value;
+		}
+		// [E] to start and stop it
+		if (!gameObject.GetComponent<CarouselToggle>())
+		{
+			gameObject.AddComponent<CarouselToggle>();
+		}
 		PieceManager.Instance.AddPiece(customPiece);
 	}
 }

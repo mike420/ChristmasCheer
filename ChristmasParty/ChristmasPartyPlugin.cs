@@ -92,7 +92,7 @@ public class ChristmasPartyPlugin : BaseUnityPlugin
 		}
 		catch (Exception ex)
 		{
-			Jotunn.Logger.LogError("Exception caught while loading ChristmasParty pieces: " + ex.Message);
+			Jotunn.Logger.LogError("Exception caught while loading ChristmasParty pieces: " + ex);
 		}
 		finally
 		{

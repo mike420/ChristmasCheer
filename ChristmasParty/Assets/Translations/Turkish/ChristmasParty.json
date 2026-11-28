@@ -4,5 +4,9 @@
   "piece_xmas_gates": "Yılbaşı Kapısı",
   "piece_xmas_gates_description": "Şenlikli yılbaşı ışıklarıyla sarılmış bir çift kapı direği.",
   "piece_xmas_garland": "Yılbaşı Çelengi",
-  "piece_xmas_garland_description": "Yılbaşı ışıklarıyla süslenmiş şenlikli bir yaprak dizisi."
+  "piece_xmas_garland_description": "Yılbaşı ışıklarıyla süslenmiş şenlikli bir yaprak dizisi.",
+  "piece_xmas_carousel": "Yılbaşı Atlıkarıncası",
+  "piece_xmas_carousel_description": "Ren geyikleri ve hediyelerle dolu bir kızakla dönüp duran şenlikli bir atlıkarınca.",
+  "text_xmas_carousel_start": "Başlat",
+  "text_xmas_carousel_stop": "Durdur"
 }
