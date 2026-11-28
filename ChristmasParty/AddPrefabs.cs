@@ -179,6 +179,8 @@ internal static class AddPrefabs
 			source.dopplerLevel = 0f;
 			source.volume = MainConfig.carouselMusicVolume.Value;
 		}
+		// Its string lights (they turn with it), with their own settings
+		XmasLights.Set("carousel", MainConfig.carouselPattern, MainConfig.carouselSpeed).Setup(gameObject);
 		// [E] to start and stop it
 		if (!gameObject.GetComponent<CarouselToggle>())
 		{
