@@ -20,7 +20,9 @@ public enum LightPattern
 /// Animates the Christmas lights. Every bulb's UVs sit on one patch of colour in its emission texture (one of five flat
 /// squares, or one of the tree's four painted columns), so each patch is a group of bulbs. Each <see cref="LightSet"/> (the
 /// string lights, the gates, ...) gives its pieces' bulbs a copy of their material with a texture made here, and redraws the
-/// patches in it as its pattern runs, with its own settings. Every placed piece of a set runs the same pattern in step.
+/// patches in it as its pattern runs, with its own settings. Parts that glow a flat colour with no emission texture (the
+/// snowflakes) are animated by their emission colour instead, each part its own group. Every placed piece of a set runs the
+/// same pattern in step.
 /// </summary>
 internal static class XmasLights
 {
@@ -70,6 +72,11 @@ internal class LightSet
 		"xmas_tree_lights",
 	};
 	private const string SquaresKey = "(squares)";
+	// Materials that glow a flat colour (no emission texture), by name: each part using one is its own group
+	private static readonly HashSet<string> SolidMaterials = new HashSet<string>
+	{
+		"snowflakes",
+	};
 
 	private static readonly int EmissionMap = Shader.PropertyToID("_EmissionMap");
 
@@ -79,10 +86,11 @@ internal class LightSet
 	private readonly ConfigEntry<LightPattern> _pattern;
 	private readonly ConfigEntry<float> _speed;
 
-	// The set's copy of each bulb material it was given (the original is left as it is, as other sets may use it too)
+	// The set's copy of each bulb texture material it was given (the original is left as it is, as other sets may use it too)
 	private readonly Dictionary<Material, Material> _copies = new Dictionary<Material, Material>();
-	// The textures the set draws: one for the square layout (all its textures share it), one per column texture
-	private readonly Dictionary<string, BulbTexture> _textures = new Dictionary<string, BulbTexture>();
+	// The bulb layouts the set draws: one for the square layout (all its textures share it), one per column texture, one per
+	// solid-colour material
+	private readonly Dictionary<string, BulbLayout> _layouts = new Dictionary<string, BulbLayout>();
 	private float _nextDraw;
 	private int _active;
 
@@ -111,13 +119,15 @@ internal class LightSet
 			return;
 		}
 		int bulbMaterials = 0;
+		// The next group for each solid-colour material on this prefab, so its parts take the groups in turn
+		Dictionary<Material, int> nextGroup = new Dictionary<Material, int>();
 		foreach (Renderer renderer in prefab.GetComponentsInChildren<Renderer>(true))
 		{
 			Material[] materials = renderer.sharedMaterials;
 			bool changed = false;
 			for (int i = 0; i < materials.Length; i++)
 			{
-				Material copy = CopyOf(materials[i]);
+				Material copy = CopyOf(materials[i]) ?? SolidCopyOf(materials[i], nextGroup);
 				if (copy != null)
 				{
 					materials[i] = copy;
@@ -171,7 +181,7 @@ internal class LightSet
 			return null;
 		}
 		string key = squares ? SquaresKey : emission.name;
-		if (!_textures.TryGetValue(key, out BulbTexture texture))
+		if (!_layouts.TryGetValue(key, out BulbLayout texture))
 		{
 			try
 			{
@@ -182,9 +192,27 @@ internal class LightSet
 				Jotunn.Logger.LogWarning("[ChristmasCheer] Could not make the animated texture for " + emission.name + " (light set \"" + Name + "\"): " + e.Message);
 				texture = null;   // (its bulbs are left as they are)
 			}
-			_textures[key] = texture;
+			_layouts[key] = texture;
 		}
-		return texture;
+		return texture as BulbTexture;
+	}
+
+	/// <summary>This set's copy of a solid-colour bulb material for the next part using it on the prefab, or null if it isn't one.</summary>
+	private Material SolidCopyOf(Material material, Dictionary<Material, int> nextGroup)
+	{
+		if (material == null || !SolidMaterials.Contains(material.name) || !material.HasProperty(EmissionMap)
+			|| !material.IsKeywordEnabled("_EMISSION"))
+		{
+			return null;
+		}
+		string key = "(solid) " + material.name;
+		if (!_layouts.TryGetValue(key, out BulbLayout layout))
+		{
+			_layouts[key] = layout = new SolidBulbs(Name, material, MaxGroups);
+		}
+		nextGroup.TryGetValue(material, out int group);
+		nextGroup[material] = group + 1;
+		return ((SolidBulbs)layout).MaterialFor(group % MaxGroups);
 	}
 
 	internal void Added() => _active++;
@@ -192,7 +220,7 @@ internal class LightSet
 
 	public void Tick()
 	{
-		if (_textures.Count == 0 || _active == 0 || Time.time < _nextDraw)
+		if (_layouts.Count == 0 || _active == 0 || Time.time < _nextDraw)
 		{
 			return;
 		}
@@ -204,31 +232,46 @@ internal class LightSet
 	{
 		float speed = Mathf.Max(0.01f, _speed.Value);
 		float t = Time.time * speed;
-		LightPattern pattern = _pattern.Value;
-		if (pattern == LightPattern.Combination)
-		{
-			int count = (int)LightPattern.Combination - 1;   // every pattern but Steady and Combination
-			pattern = (LightPattern)(1 + (int)(Time.time / CombinationTime) % count);
-		}
+		LightPattern setting = _pattern.Value;
 
-		foreach (BulbTexture texture in _textures.Values)
+		foreach (BulbLayout layout in _layouts.Values)
 		{
-			if (texture == null)
+			if (layout == null)
 			{
 				continue;
 			}
-			int groups = Math.Min(texture.Groups, MaxGroups);
+			int groups = Math.Min(layout.Groups, MaxGroups);
+			LightPattern layoutPattern = PatternFor(setting, layout.Colours > 1);
 			bool changed = force;
 			for (int g = 0; g < groups; g++)
 			{
-				Level(pattern, g, groups, t, speed, out int colour, out float level);
-				changed |= texture.Paint(g, colour, Mathf.Lerp(OffLevel, 1f, Mathf.Clamp01(level)), force);
+				Level(layoutPattern, g, groups, t, speed, out int colour, out float level);
+				changed |= layout.Paint(g, colour, Mathf.Lerp(OffLevel, 1f, Mathf.Clamp01(level)), force);
 			}
 			if (changed)
 			{
-				texture.Apply();
+				layout.Apply();
 			}
 		}
+	}
+
+	// The patterns Combination runs through: every pattern but Steady and Combination, and without ColourWave for a layout
+	// with only one colour
+	private static readonly LightPattern[] CombinationPatterns =
+		{ LightPattern.Chase, LightPattern.ColourWave, LightPattern.Twinkle, LightPattern.SlowGlow, LightPattern.Flash };
+	private static readonly LightPattern[] OneColourCombinationPatterns =
+		{ LightPattern.Chase, LightPattern.Twinkle, LightPattern.SlowGlow, LightPattern.Flash };
+
+	/// <summary>The pattern a layout runs now for the <paramref name="setting"/>.</summary>
+	private static LightPattern PatternFor(LightPattern setting, bool colours)
+	{
+		if (setting == LightPattern.Combination)
+		{
+			LightPattern[] patterns = colours ? CombinationPatterns : OneColourCombinationPatterns;
+			return patterns[(int)(Time.time / CombinationTime) % patterns.Length];
+		}
+		// A layout with only one colour can't move its colours along, so it glows in turn instead
+		return setting == LightPattern.ColourWave && !colours ? LightPattern.SlowGlow : setting;
 	}
 
 	/// <summary>The colour (which of the layout's colours) and brightness (0-1) of bulb group <paramref name="g"/> of <paramref name="groups"/> at time <paramref name="t"/>.</summary>
@@ -271,21 +314,117 @@ internal class LightSet
 	}
 }
 
-/// <summary>A light set's animated emission texture for one bulb layout: each group of bulbs is a patch of it, redrawn as the pattern runs.</summary>
-internal abstract class BulbTexture
+/// <summary>One bulb layout of a light set: its groups of bulbs, redrawn as the pattern runs.</summary>
+internal abstract class BulbLayout
 {
-	public Texture2D Texture { get; protected set; }
-	protected Color32[] Pixels;
-
 	public abstract int Groups { get; }
+
+	/// <summary>How many colours the layout has to choose from.</summary>
+	public virtual int Colours => Groups;
 
 	/// <summary>Draws bulb group <paramref name="g"/> in the layout's colour <paramref name="colour"/> at <paramref name="level"/> (0-1). False if nothing changed.</summary>
 	public abstract bool Paint(int g, int colour, float level, bool force);
 
+	/// <summary>Shows what was painted.</summary>
 	public virtual void Apply()
+	{
+	}
+}
+
+/// <summary>A light set's animated emission texture for one bulb layout: each group of bulbs is a patch of it.</summary>
+internal abstract class BulbTexture : BulbLayout
+{
+	public Texture2D Texture { get; protected set; }
+	protected Color32[] Pixels;
+
+	public override void Apply()
 	{
 		Texture.SetPixels32(Pixels);
 		Texture.Apply(updateMipmaps: false);
+	}
+}
+
+/// <summary>
+/// Parts that glow a flat colour with no emission texture (the snowflakes on the second string of lights): the parts using the
+/// material take the groups in turn, each group with its own copy of the material. The copy is given a small white emission
+/// texture of its own, which is dimmed: the emission colour is left alone, as the game's MaterialMan sets it on every piece's
+/// renderers through a property block, which overrides the material's value. They all keep the material's one colour.
+/// </summary>
+internal class SolidBulbs : BulbLayout
+{
+	private const int Size = 4;
+	private static readonly int EmissionMap = Shader.PropertyToID("_EmissionMap");
+
+	private readonly string _setName;
+	private readonly Material _original;
+	private readonly Material[] _materials;
+	private readonly Texture2D[] _textures;
+	private readonly Color32[] _pixels = new Color32[Size * Size];
+	private readonly byte[] _lastLevel;
+	private readonly bool[] _dirty;
+	private int _groups;
+
+	public override int Groups => _groups;
+	public override int Colours => 1;
+
+	public SolidBulbs(string setName, Material original, int maxGroups)
+	{
+		_setName = setName;
+		_original = original;
+		_materials = new Material[maxGroups];
+		_textures = new Texture2D[maxGroups];
+		_lastLevel = new byte[maxGroups];
+		_dirty = new bool[maxGroups];
+	}
+
+	/// <summary>The material for group <paramref name="g"/>, made the first time.</summary>
+	public Material MaterialFor(int g)
+	{
+		if (_materials[g] == null)
+		{
+			_textures[g] = new Texture2D(Size, Size, TextureFormat.RGBA32, mipChain: false)
+			{
+				name = _original.name + "_emission (" + _setName + " " + g + ")",
+				filterMode = FilterMode.Point,
+				wrapMode = TextureWrapMode.Clamp
+			};
+			_materials[g] = new Material(_original) { name = _original.name + " (" + _setName + " " + g + ")" };
+			_materials[g].SetTexture(EmissionMap, _textures[g]);
+			_groups = Math.Max(_groups, g + 1);
+		}
+		return _materials[g];
+	}
+
+	public override bool Paint(int g, int colour, float level, bool force)
+	{
+		byte level8 = (byte)Mathf.RoundToInt(level * 255f);
+		if (!force && _lastLevel[g] == level8)
+		{
+			return false;
+		}
+		_lastLevel[g] = level8;
+		_dirty[g] = true;
+		return true;
+	}
+
+	public override void Apply()
+	{
+		for (int g = 0; g < _groups; g++)
+		{
+			if (!_dirty[g])
+			{
+				continue;
+			}
+			_dirty[g] = false;
+			byte v = _lastLevel[g];
+			Color32 c = new Color32(v, v, v, 255);
+			for (int i = 0; i < _pixels.Length; i++)
+			{
+				_pixels[i] = c;
+			}
+			_textures[g].SetPixels32(_pixels);
+			_textures[g].Apply(updateMipmaps: false);
+		}
 	}
 }
 

@@ -12,6 +12,8 @@ internal static class MainConfig
 	public static ConfigEntry<bool> modEnabled;
 	public static ConfigEntry<LightPattern> lightsPattern;
 	public static ConfigEntry<float> lightsSpeed;
+	public static ConfigEntry<LightPattern> lights02Pattern;
+	public static ConfigEntry<float> lights02Speed;
 	public static ConfigEntry<LightPattern> gatesPattern;
 	public static ConfigEntry<float> gatesSpeed;
 	public static ConfigEntry<LightPattern> garlandPattern;
@@ -26,14 +28,17 @@ internal static class MainConfig
 	{
 		modEnabled = config.BindConfigInOrder("General Settings", "Enable Plugin", defaultValue: true, "Enable plugin.\n(A local setting, never synced from a server).\n", synced: false, sectionOrder: true, settingOrder: true);
 
-		BindLights(config, "Christmas Lights", "the Christmas lights", out lightsPattern, out lightsSpeed);
-		BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
-		BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
+		BindLights(config, "Fairy Lights", "the fairy lights", out lightsPattern, out lightsSpeed);
+		BindLights(config, "Snowflake Lights", "the snowflake lights", out lights02Pattern, out lights02Speed,
+			note: "The snowflakes are all white: ColourWave fades them in and out in turn, like SlowGlow, and Combination leaves it out.\n");
+        BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
+
+        BindLights(config, "Christmas Tree", "the lights on the Christmas tree", out treePattern, out treeSpeed);
+
+        BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
 
 		BindLights(config, "Christmas Carousel", "the lights on the Christmas carousel", out carouselPattern, out carouselSpeed);
 		carouselMusicVolume = config.BindConfigInOrder("Christmas Carousel", "Music Volume", defaultValue: 0.8f, "Volume of the music a running carousel plays, from 0 (off) to 1 (full). Follows the game's ambient volume too. Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0f, 1f));
-
-		BindLights(config, "Christmas Tree", "the lights on the Christmas tree", out treePattern, out treeSpeed);
 
 		// Decimal settings rounded (and kept in range) whichever editor sets them
 		MagicMike.ModSettings.ConfigRounding.RoundAll(config);
@@ -42,9 +47,9 @@ internal static class MainConfig
 	}
 
 	// A light set's Pattern and Speed settings, in their own section
-	private static void BindLights(ConfigFile config, string section, string what, out ConfigEntry<LightPattern> pattern, out ConfigEntry<float> speed)
+	private static void BindLights(ConfigFile config, string section, string what, out ConfigEntry<LightPattern> pattern, out ConfigEntry<float> speed, string note = "")
 	{
-		pattern = config.BindConfigInOrder(section, "Pattern", defaultValue: LightPattern.Combination, "How " + what + " change.\nSteady: always on.\nChase: a bright pulse runs along the lights.\nColourWave: the colours move along the lights.\nTwinkle: bulbs flick on and off at random.\nSlowGlow: bulbs slowly fade in and out in turn.\nFlash: every bulb blinks together.\nCombination: runs through all of them in turn.\nLocal setting.", synced: false, sectionOrder: true, settingOrder: true);
+		pattern = config.BindConfigInOrder(section, "Pattern", defaultValue: LightPattern.Combination, "How " + what + " change.\nSteady: always on.\nChase: a bright pulse runs along the lights.\nColourWave: the colours move along the lights.\nTwinkle: bulbs flick on and off at random.\nSlowGlow: bulbs slowly fade in and out in turn.\nFlash: every bulb blinks together.\nCombination: runs through all of them in turn.\n" + note + "Local setting.", synced: false, sectionOrder: true, settingOrder: true);
 		speed = config.BindConfigInOrder(section, "Speed", defaultValue: 1f, "How fast the pattern runs (1 is normal). Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.25f, 3f));
 	}
 	// Sections that were renamed: the new name, and the names it had before
@@ -55,8 +60,6 @@ internal static class MainConfig
 	// Settings that were removed (section name without its number, setting): taken out of the config file
 	private static readonly HashSet<(string Section, string Key)> RemovedSettings = new HashSet<(string, string)>
 	{
-		("Christmas Lights", "Brightness"),
-		("Christmas Gates", "Brightness"),
 	};
 
 	/// <summary>

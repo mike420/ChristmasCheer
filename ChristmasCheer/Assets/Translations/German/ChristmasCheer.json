@@ -1,6 +1,8 @@
 {
-  "piece_xmas_lights_01": "Weihnachtslichter",
-  "piece_xmas_lights_01_desc": "Eine festliche Weihnachtslichterkette.",
+  "piece_xmas_lights_01": "Lichterkette",
+  "piece_xmas_lights_01_desc": "Eine festliche Lichterkette mit funkelnden Lichtern.",
+  "piece_xmas_lights_02": "Schneeflocken-Lichterkette",
+  "piece_xmas_lights_02_desc": "Eine Kette aus leuchtenden weißen Schneeflocken.",
   "piece_xmas_gates": "Weihnachtstor",
   "piece_xmas_gates_description": "Ein Paar Torpfosten, umwickelt mit festlichen Weihnachtslichtern.",
   "piece_xmas_garland": "Weihnachtsgirlande",
