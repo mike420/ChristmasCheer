@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
@@ -60,7 +61,20 @@ public class ChristmasPartyPlugin : BaseUnityPlugin
 
 	public static void LoadAssetBundles()
 	{
-		christmasBundle = AssetUtils.LoadAssetBundleFromResources(bundleName, Assembly.GetExecutingAssembly());
+		// Read the whole embedded bundle into memory and load it from there. Loading it from the resource stream
+		// (AssetUtils.LoadAssetBundleFromResources) crashes the game: the bundle is LZ4 compressed, so Unity keeps reading
+		// it from the stream as assets are loaded, but that stream is closed as soon as the bundle has loaded.
+		Assembly assembly = Assembly.GetExecutingAssembly();
+		string resource = Array.Find(assembly.GetManifestResourceNames(), name => name.EndsWith("." + bundleName, StringComparison.Ordinal));
+		if (resource != null)
+		{
+			using (Stream stream = assembly.GetManifestResourceStream(resource))
+			using (MemoryStream memory = new MemoryStream())
+			{
+				stream.CopyTo(memory);
+				christmasBundle = AssetBundle.LoadFromMemory(memory.ToArray());
+			}
+		}
 		if (christmasBundle == null)
 		{
 			Jotunn.Logger.LogError("Failed to load asset bundle with name: " + bundleName);

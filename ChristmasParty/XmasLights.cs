@@ -80,10 +80,12 @@ internal static class XmasLights
 		{
 			foreach (Material material in renderer.sharedMaterials)
 			{
-				if (material != null && material.HasProperty(EmissionMap) && !s_materials.Contains(material))
+				// Only the bulbs' material: one that already glows from an emission texture. Other parts (like the wooden
+				// anchors) use the Standard shader too, so they have an emission slot, but it is off and empty.
+				if (material != null && !s_materials.Contains(material) && material.HasProperty(EmissionMap)
+					&& material.IsKeywordEnabled("_EMISSION") && material.GetTexture(EmissionMap) != null)
 				{
 					material.SetTexture(EmissionMap, s_texture);
-					material.EnableKeyword("_EMISSION");
 					s_materials.Add(material);
 				}
 			}
