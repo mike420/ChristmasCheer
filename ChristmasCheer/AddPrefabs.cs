@@ -1,3 +1,4 @@
+using BepInEx.Configuration;
 using Jotunn.Configs;
 using Jotunn.Entities;
 using Jotunn.Managers;
@@ -15,6 +16,10 @@ internal static class AddPrefabs
 		PieceAssets.Init();
 		ChristmasCheerPlugin.TryAddPiece(AddXmasLights01);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasLights02);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasAngelsLight);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasBellsLight);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasDeerLight);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasSnowmanLight);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasGarland);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasWreath);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasTree);
@@ -92,6 +97,56 @@ internal static class AddPrefabs
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
 		XmasLights.Set("lights02", MainConfig.lights02Pattern, MainConfig.lights02Speed).Setup(gameObject);
+		PieceManager.Instance.AddPiece(customPiece);
+	}
+
+	// The window lights: flat glowing pictures to hang on a wall or in a window, each running a light pattern with its
+	// own settings (each picture is one part, so it animates as a whole)
+	public static void AddXmasAngelsLight() => AddWindowLight("mm_xmas_angels_light", "angels", MainConfig.angelsPattern, MainConfig.angelsSpeed);
+
+	public static void AddXmasBellsLight() => AddWindowLight("mm_xmas_bells_light", "bells", MainConfig.bellsPattern, MainConfig.bellsSpeed);
+
+	public static void AddXmasDeerLight() => AddWindowLight("mm_xmas_deer_light", "deer", MainConfig.deerPattern, MainConfig.deerSpeed);
+
+	public static void AddXmasSnowmanLight() => AddWindowLight("mm_xmas_snowman_light", "snowman", MainConfig.snowmanPattern, MainConfig.snowmanSpeed);
+
+	/// <summary>
+	/// Adds a window light: built at a workbench for 1 Resin and 1 Wood, its name and description "$piece_&lt;prefab
+	/// without mm_&gt;" and "..._description", and its glow animated as light set <paramref name="lightSet"/>.
+	/// </summary>
+	private static void AddWindowLight(string prefab, string lightSet, ConfigEntry<LightPattern> pattern, ConfigEntry<float> speed)
+	{
+		string token = "$piece_" + prefab.Substring("mm_".Length);
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>(prefab);
+		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
+		{
+			Name = token,
+			Description = token + "_description",
+			CraftingStation = "piece_workbench",
+			PieceTable = "_HammerPieceTable",
+			Category = Category,
+			Usage = new[] { PieceUsages.Lighting },
+			Requirements = new RequirementConfig[2]
+			{
+				new RequirementConfig
+				{
+					Item = "Resin",
+					Amount = 1,
+					Recover = true
+				},
+				new RequirementConfig
+				{
+					Item = "Wood",
+					Amount = 1,
+					Recover = true
+				}
+			}
+		});
+		gameObject.GetComponent<Piece>().m_placeEffect = buildWood;
+		WearNTear component = gameObject.GetComponent<WearNTear>();
+		component.m_destroyedEffect = breakWood;
+		component.m_hitEffect = hitWood;
+		XmasLights.Set(lightSet, pattern, speed).Setup(gameObject);
 		PieceManager.Instance.AddPiece(customPiece);
 	}
 

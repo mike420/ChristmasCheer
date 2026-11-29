@@ -14,6 +14,14 @@ internal static class MainConfig
 	public static ConfigEntry<float> lightsSpeed;
 	public static ConfigEntry<LightPattern> lights02Pattern;
 	public static ConfigEntry<float> lights02Speed;
+	public static ConfigEntry<LightPattern> angelsPattern;
+	public static ConfigEntry<float> angelsSpeed;
+	public static ConfigEntry<LightPattern> bellsPattern;
+	public static ConfigEntry<float> bellsSpeed;
+	public static ConfigEntry<LightPattern> deerPattern;
+	public static ConfigEntry<float> deerSpeed;
+	public static ConfigEntry<LightPattern> snowmanPattern;
+	public static ConfigEntry<float> snowmanSpeed;
 	public static ConfigEntry<LightPattern> gatesPattern;
 	public static ConfigEntry<float> gatesSpeed;
 	public static ConfigEntry<LightPattern> gingerbreadPattern;
@@ -36,6 +44,12 @@ internal static class MainConfig
 		BindLights(config, "Fairy Lights", "the fairy lights", out lightsPattern, out lightsSpeed);
 		BindLights(config, "Snowflake Lights", "the snowflake lights", out lights02Pattern, out lights02Speed,
 			note: "The snowflakes are all white: ColourWave fades them in and out in turn, like SlowGlow, and Combination leaves it out.\n");
+		// The window lights each glow as one picture
+		const string windowNote = "The picture glows as one: Chase and ColourWave fade it in and out, like SlowGlow, and Combination leaves out ColourWave.\n";
+		BindLights(config, "Angel Lights", "the angel lights", out angelsPattern, out angelsSpeed, note: windowNote);
+		BindLights(config, "Bell Lights", "the bell lights", out bellsPattern, out bellsSpeed, note: windowNote);
+		BindLights(config, "Reindeer Lights", "the reindeer lights", out deerPattern, out deerSpeed, note: windowNote);
+		BindLights(config, "Snowman Lights", "the snowman lights", out snowmanPattern, out snowmanSpeed, note: windowNote);
 		BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
 		BindLights(config, "Christmas Wreath", "the lights on the Christmas wreath", out wreathPattern, out wreathSpeed);
 

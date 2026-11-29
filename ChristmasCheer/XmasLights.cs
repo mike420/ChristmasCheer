@@ -21,7 +21,7 @@ public enum LightPattern
 /// squares, or one of the tree's four painted columns), so each patch is a group of bulbs. Each <see cref="LightSet"/> (the
 /// string lights, the gates, ...) gives its pieces' bulbs a copy of their material with a texture made here, and redraws the
 /// patches in it as its pattern runs, with its own settings. Parts that glow a flat colour with no emission texture (the
-/// snowflakes) are animated by their emission colour instead, each part its own group. Every placed piece of a set runs the
+/// snowflakes, the angel lights) are animated by their emission colour instead, each part its own group. Every placed piece of a set runs the
 /// same pattern in step.
 /// </summary>
 internal static class XmasLights
@@ -76,6 +76,7 @@ internal class LightSet
 	private static readonly HashSet<string> SolidMaterials = new HashSet<string>
 	{
 		"snowflakes",
+		"christmas_lights",   // the angel lights: one part, so the whole scene animates together
 	};
 
 	private static readonly int EmissionMap = Shader.PropertyToID("_EmissionMap");
@@ -283,6 +284,11 @@ internal class LightSet
 		{
 			case LightPattern.Chase:
 			{
+				// One group alone has nothing to chase along (it would just stay lit), so it glows in and out instead
+				if (groups < 2)
+				{
+					goto case LightPattern.SlowGlow;
+				}
 				// A bright pulse runs along the string, with a short fading tail behind it
 				float head = t * 6f % groups;
 				float behind = (head - g + groups) % groups;

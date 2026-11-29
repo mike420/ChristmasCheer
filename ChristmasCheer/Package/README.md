@@ -3,7 +3,7 @@
 
 # 🎄 Christmas Cheer
 
-Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, a toy train that circles its track and a musical carousel that you can start and stop.
+Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, glowing window pictures of angels, bells, a reindeer and a snowman, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, a toy train that circles its track and a musical carousel that you can start and stop.
 
 Every light animates, with seven patterns to choose from, and each decoration has its own pattern and speed settings, so your village can twinkle exactly the way you like.
 <br>
@@ -25,12 +25,16 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 
 ## ⭐ Features:
 
-* **10 festive building pieces** on their own tab in the Hammer, all built at a Workbench from Wood and Resin, which you get back if you remove them:
+* **14 festive building pieces** on their own tab in the Hammer, all built at a Workbench from Wood and Resin, which you get back if you remove them:
 
 | Piece | Cost | Notes |
 |---|---|---|
 | Fairy Lights | 1 Resin, 1 Wood | A string of coloured bulbs |
 | Snowflake Lights | 1 Resin, 1 Wood | A string of glowing white snowflakes |
+| Angel Lights | 1 Resin, 1 Wood | A glowing scene of angels and stars, for a wall or window |
+| Bell Lights | 1 Resin, 1 Wood | Glowing Christmas bells with a bow and holly, for a wall or window |
+| Reindeer Lights | 1 Resin, 1 Wood | A glowing reindeer among snowflakes, for a wall or window |
+| Snowman Lights | 1 Resin, 1 Wood | A glowing snowman by a street lamp, for a wall or window |
 | Christmas Garland | 1 Resin, 1 Wood | Evergreen garland strung with lights |
 | Christmas Wreath | 1 Resin, 1 Wood | With bells, berries, pine cones and lights |
 | Christmas Tree | 1 Resin, 1 Wood | Decked with ornaments, tinsel and lights |
@@ -71,6 +75,14 @@ Settings are in `BepInEx/config/MagicMike.ChristmasCheer.cfg`, press F7, in game
 | | Speed | 1 (0.25 to 3) |
 | Snowflake Lights | Pattern | Combination |
 | | Speed | 1 (0.25 to 3) |
+| Angel Lights | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Bell Lights | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Reindeer Lights | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Snowman Lights | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
 | Christmas Garland | Pattern | Combination |
 | | Speed | 1 (0.25 to 3) |
 | Christmas Wreath | Pattern | Combination |
@@ -108,6 +120,7 @@ For Nexus downloads you will need to install manually.
 
   * Carousel model: "<a href="https://sketchfab.com/3d-models/christmas-carousel-fa6e353954f8424f9f466571d8ae949e">Christmas Carousel</a>" by <a href="https://sketchfab.com/SkyeSladeUT">SkyeSladeUT</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (rescaled, parts renamed and a few faces fixed for Valheim)
   * Toy train model: "<a href="https://sketchfab.com/3d-models/stylized-christmas-toy-train-modular-track-kit-e2e210d59a104c41b9a7dde1c234b05f">Stylized Christmas Toy Train & Modular Track Kit</a>" by <a href="https://sketchfab.com/willowboxart">WillowBoxArt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (the oval train and track only, made into a Valheim piece)
+  * Window light models: "<a href="https://sketchfab.com/3d-models/new-year-pattern-angels-in-the-sky-92ea9e8854f54915a1e60e9ab10419b2">New Year Pattern Angels in the Sky</a>", "<a href="https://sketchfab.com/3d-models/newyear-pattern-christmas-bells-4607e6a6d8d2498bad436156ffeaec75">Newyear Pattern Christmas Bells</a>", "<a href="https://sketchfab.com/3d-models/newyear-pattern-christmas-deer-c96fc7c196454faf946226fd2645e324">Newyear Pattern Christmas Deer</a>" and "<a href="https://sketchfab.com/3d-models/new-year-pattern-snowman-588dbe24daa14549b6b66b2c2c88c4fb">New Year Pattern Snowman</a>" by <a href="https://sketchfab.com/3d-let">3d-let</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (made into the Angel, Bell, Reindeer and Snowman Lights, with animated glows)
   * Carousel music: "Festive Carousel Waltz" from <a href="https://stocktune.com/free-music/festive-carousel-waltz-153157-101011">StockTune</a>
 
 <br>
