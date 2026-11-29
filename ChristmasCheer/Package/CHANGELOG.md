@@ -7,6 +7,16 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.1</td>
+    <td>
+    <ul>
+      <li>Added the Christmas Toy Train: a toy train pulling a cart of presents round its oval track. Press [E] to start or stop it; while it runs it chugs along, blows its whistle now and then, and the light in its passenger cart rides along with it. New setting: Christmas Toy Train / Sound Volume.</li>
+      <li>Added four window lights to hang on a wall or in a window: Angel Lights, Bell Lights, Reindeer Lights and Snowman Lights, each with its own light pattern and speed settings.</li>
+      <li>The Chase pattern on a light that is all one part (the window lights) now glows in and out instead of staying lit.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.0</td>
     <td>
     <ul>
