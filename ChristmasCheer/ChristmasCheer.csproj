@@ -62,10 +62,10 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\christmas_party" />
-    <EmbeddedResource Include="Assets\Translations\English\ChristmasCheer.json">
-      <LogicalName>translations/English.json</LogicalName>
+    <!-- Every language, built in: missing language files are written out from these on first run -->
+    <EmbeddedResource Include="Assets\Translations\**\ChristmasCheer.json">
+      <LogicalName>translations/%(RecursiveDir)ChristmasCheer.json</LogicalName>
     </EmbeddedResource>
-    <None Include="Assets\Translations\**\ChristmasCheer.json" Exclude="Assets\Translations\English\ChristmasCheer.json" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Package\icon.png" />

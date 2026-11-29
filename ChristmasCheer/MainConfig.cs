@@ -35,12 +35,12 @@ internal static class MainConfig
 		BindLights(config, "Fairy Lights", "the fairy lights", out lightsPattern, out lightsSpeed);
 		BindLights(config, "Snowflake Lights", "the snowflake lights", out lights02Pattern, out lights02Speed,
 			note: "The snowflakes are all white: ColourWave fades them in and out in turn, like SlowGlow, and Combination leaves it out.\n");
-        BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
+		BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
 		BindLights(config, "Christmas Wreath", "the lights on the Christmas wreath", out wreathPattern, out wreathSpeed);
 
-        BindLights(config, "Christmas Tree", "the lights on the Christmas tree", out treePattern, out treeSpeed);
+		BindLights(config, "Christmas Tree", "the lights on the Christmas tree", out treePattern, out treeSpeed);
 
-        BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
+		BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
 
 		BindLights(config, "Gingerbread House", "the lights on the gingerbread house", out gingerbreadPattern, out gingerbreadSpeed);
 

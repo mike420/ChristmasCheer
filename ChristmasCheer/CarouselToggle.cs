@@ -99,6 +99,11 @@ internal class CarouselToggle : MonoBehaviour, Hoverable, Interactable
 		{
 			return false;
 		}
+		// Only players with access to the ward it stands in (like a door)
+		if (!PrivateArea.CheckAccess(transform.position))
+		{
+			return true;
+		}
 		_nview.ClaimOwnership();
 		_nview.GetZDO().Set(s_stopped, !IsStopped);
 		SyncState();

@@ -18,6 +18,9 @@ namespace ChristmasCheer
 
         private static readonly Dictionary<string, Dictionary<string, string>> Languages = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
         private static Dictionary<string, string> _builtIn = new Dictionary<string, string>();
+        // The languages built into the mod (its resources translations/<Language>/<Mod>.json): parsed, and as written
+        private static readonly Dictionary<string, Dictionary<string, string>> BuiltIn = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string> BuiltInFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static Dictionary<string, string> _english = new Dictionary<string, string>();
         private static string _folder, _mod;
         private static bool _hooked;
@@ -41,11 +44,12 @@ namespace ChristmasCheer
         public static void Load(BaseUnityPlugin plugin)
         {
             _mod = plugin.Info.Metadata.Name;
-            using (Stream res = plugin.GetType().Assembly.GetManifestResourceStream("translations/English.json"))
-                _builtIn = res != null ? Parse(new StreamReader(res).ReadToEnd()) : new Dictionary<string, string>();
+            ReadBuiltIn(plugin.GetType().Assembly);
+            _builtIn = BuiltIn.TryGetValue("English", out var builtInEnglish) ? builtInEnglish : new Dictionary<string, string>();
             _folder = Path.Combine(Paths.ConfigPath, _mod, "Translations");
             try { Directory.CreateDirectory(_folder); }
             catch (Exception e) { Debug.LogWarning($"[{_mod}] Could not make the translations folder {_folder}: {e.Message}"); }
+            WriteMissing();
             ReadFiles();
             int missing = _builtIn.Keys.Count(k => !(Languages.TryGetValue("English", out var file) && file.ContainsKey(k)));
             if (missing > 0) Debug.LogWarning($"[{_mod}] {missing} English translation(s) missing from {_folder}, using the built-in text for them.");
@@ -66,6 +70,50 @@ namespace ChristmasCheer
                 Debug.Log($"[{_mod}] Translations read again from {_folder}");
             }
             catch (Exception e) { Debug.LogWarning($"[{_mod}] Could not read the translations again: {e.Message}"); }
+        }
+
+        // The languages built into the mod, from its resources named translations/<Language>/<Mod>.json
+        private static void ReadBuiltIn(Assembly assembly)
+        {
+            BuiltIn.Clear();
+            BuiltInFiles.Clear();
+            const string prefix = "translations/";
+            foreach (string resource in assembly.GetManifestResourceNames())
+            {
+                string name = resource.Replace('\\', '/');
+                if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                string[] parts = name.Substring(prefix.Length).Split('/');
+                if (parts.Length != 2 || parts[0].Length == 0) continue;
+                try
+                {
+                    using (Stream stream = assembly.GetManifestResourceStream(resource))
+                    using (StreamReader reader = new StreamReader(stream))
+                    {
+                        string text = reader.ReadToEnd();
+                        BuiltInFiles[parts[0]] = text;
+                        BuiltIn[parts[0]] = Parse(text);
+                    }
+                }
+                catch (Exception e) { Debug.LogWarning($"[{_mod}] Could not read the built-in {parts[0]} translation: {e.Message}"); }
+            }
+        }
+
+        // Writes out each built-in language that has no file in the translations folder yet, so players can edit it. A
+        // language folder that already has a file is left as it is (any keys it lacks still show, from the built-in text).
+        private static void WriteMissing()
+        {
+            if (_folder == null || !Directory.Exists(_folder)) return;
+            foreach (var kv in BuiltInFiles)
+            {
+                string folder = Path.Combine(_folder, kv.Key);
+                try
+                {
+                    if (Directory.Exists(folder) && Directory.GetFiles(folder, "*.json").Length > 0) continue;
+                    Directory.CreateDirectory(folder);
+                    File.WriteAllText(Path.Combine(folder, _mod + ".json"), kv.Value, new System.Text.UTF8Encoding(false));
+                }
+                catch (Exception e) { Debug.LogWarning($"[{_mod}] Could not write the {kv.Key} translation to {folder}: {e.Message}"); }
+            }
         }
 
         private static void ReadFiles()
@@ -255,6 +303,8 @@ namespace ChristmasCheer
             AddRuntime(words, "English");
             if (!string.Equals(language, "English", StringComparison.OrdinalIgnoreCase))
             {
+                // The built-in text first, so keys missing from an older or edited file still show translated
+                if (BuiltIn.TryGetValue(language, out var shipped)) foreach (var kv in shipped) { words[kv.Key] = kv.Value; files[kv.Key] = kv.Value; }
                 if (Languages.TryGetValue(language, out var file)) foreach (var kv in file) { words[kv.Key] = kv.Value; files[kv.Key] = kv.Value; }
                 AddRuntime(words, language);
             }
