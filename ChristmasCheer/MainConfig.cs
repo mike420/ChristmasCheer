@@ -16,8 +16,12 @@ internal static class MainConfig
 	public static ConfigEntry<float> lights02Speed;
 	public static ConfigEntry<LightPattern> gatesPattern;
 	public static ConfigEntry<float> gatesSpeed;
+	public static ConfigEntry<LightPattern> gingerbreadPattern;
+	public static ConfigEntry<float> gingerbreadSpeed;
 	public static ConfigEntry<LightPattern> garlandPattern;
 	public static ConfigEntry<float> garlandSpeed;
+	public static ConfigEntry<LightPattern> wreathPattern;
+	public static ConfigEntry<float> wreathSpeed;
 	public static ConfigEntry<LightPattern> carouselPattern;
 	public static ConfigEntry<float> carouselSpeed;
 	public static ConfigEntry<float> carouselMusicVolume;
@@ -32,10 +36,13 @@ internal static class MainConfig
 		BindLights(config, "Snowflake Lights", "the snowflake lights", out lights02Pattern, out lights02Speed,
 			note: "The snowflakes are all white: ColourWave fades them in and out in turn, like SlowGlow, and Combination leaves it out.\n");
         BindLights(config, "Christmas Garland", "the lights on the Christmas garland", out garlandPattern, out garlandSpeed);
+		BindLights(config, "Christmas Wreath", "the lights on the Christmas wreath", out wreathPattern, out wreathSpeed);
 
         BindLights(config, "Christmas Tree", "the lights on the Christmas tree", out treePattern, out treeSpeed);
 
         BindLights(config, "Christmas Gates", "the lights on both posts of the Christmas gates", out gatesPattern, out gatesSpeed);
+
+		BindLights(config, "Gingerbread House", "the lights on the gingerbread house", out gingerbreadPattern, out gingerbreadSpeed);
 
 		BindLights(config, "Christmas Carousel", "the lights on the Christmas carousel", out carouselPattern, out carouselSpeed);
 		carouselMusicVolume = config.BindConfigInOrder("Christmas Carousel", "Music Volume", defaultValue: 0.8f, "Volume of the music a running carousel plays, from 0 (off) to 1 (full). Follows the game's ambient volume too. Local setting.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0f, 1f));

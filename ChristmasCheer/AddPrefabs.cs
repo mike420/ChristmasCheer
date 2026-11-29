@@ -16,6 +16,7 @@ internal static class AddPrefabs
 		ChristmasCheerPlugin.TryAddPiece(AddXmasLights01);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasLights02);
         ChristmasCheerPlugin.TryAddPiece(AddXmasGarland);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasWreath);
         ChristmasCheerPlugin.TryAddPiece(AddXmasTree);
         ChristmasCheerPlugin.TryAddPiece(AddXmasTreeWhite);
         ChristmasCheerPlugin.TryAddPiece(AddXmasGates);
@@ -127,6 +128,41 @@ internal static class AddPrefabs
         XmasLights.Set("garland", MainConfig.garlandPattern, MainConfig.garlandSpeed).Setup(gameObject);
         PieceManager.Instance.AddPiece(customPiece);
     }
+
+	public static void AddXmasWreath()
+	{
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_wreath");
+		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
+		{
+			Name = "$piece_xmas_wreath",
+			Description = "$piece_xmas_wreath_description",
+			CraftingStation = "piece_workbench",
+			PieceTable = "_HammerPieceTable",
+			Category = Category,
+			Usage = new[] { PieceUsages.Lighting },
+			Requirements = new RequirementConfig[2]
+			{
+				new RequirementConfig
+				{
+					Item = "Resin",
+					Amount = 10,
+					Recover = true
+				},
+				new RequirementConfig
+				{
+					Item = "Wood",
+					Amount = 4,
+					Recover = true
+				}
+			}
+		});
+		gameObject.GetComponent<Piece>().m_placeEffect = buildWood;
+		WearNTear component = gameObject.GetComponent<WearNTear>();
+		component.m_destroyedEffect = breakWood;
+		component.m_hitEffect = hitWood;
+		XmasLights.Set("wreath", MainConfig.wreathPattern, MainConfig.wreathSpeed).Setup(gameObject);
+		PieceManager.Instance.AddPiece(customPiece);
+	}
 
     public static void AddXmasTree()
     {
@@ -244,7 +280,7 @@ internal static class AddPrefabs
 			CraftingStation = "piece_workbench",
 			PieceTable = "_HammerPieceTable",
 			Category = Category,
-			Usage = new[] { PieceUsages.Building },
+			Usage = new[] { PieceUsages.Building, PieceUsages.Lighting },
 			Requirements = new RequirementConfig[2]
 			{
 				new RequirementConfig
@@ -265,6 +301,7 @@ internal static class AddPrefabs
 		WearNTear component = gameObject.GetComponent<WearNTear>();
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
+		XmasLights.Set("gingerbread", MainConfig.gingerbreadPattern, MainConfig.gingerbreadSpeed).Setup(gameObject);
 		PieceManager.Instance.AddPiece(customPiece);
     }
 
