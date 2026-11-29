@@ -401,6 +401,11 @@ internal static class AddPrefabs
 		WearNTear component = gameObject.GetComponent<WearNTear>();
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
+		// [E] to start and stop it
+		if (!gameObject.GetComponent<TrainToggle>())
+		{
+			gameObject.AddComponent<TrainToggle>();
+		}
 		PieceManager.Instance.AddPiece(customPiece);
 	}
 }

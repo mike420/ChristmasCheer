@@ -55,6 +55,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 * **Separate settings for each decoration:** the fairy lights can chase while the tree twinkles. Every placed copy of a decoration runs its pattern in step with the others.
 * **White snowflakes stay white:** they run every pattern except colour changes.
 * **Christmas Carousel:** press **[E]** to start or stop it. While it turns, it plays "Festive Carousel Waltz", which fades with distance. Whether it is running is saved with the piece, so everyone on a server sees the same thing, and stopping it pauses it where it is.
+* **Christmas Toy Train:** press **[E]** to start or stop it, the same way: everyone on a server sees the same thing, and stopping it pauses it where it is.
 * **Translated into 9 languages:** English, Chinese, French, German, Polish, Portuguese (Brazilian), Russian, Spanish and Turkish. The text is in `BepInEx/config/ChristmasCheer/Translations`, one folder per language, and you can edit it there: changes show in game straight away.
 
 <br>

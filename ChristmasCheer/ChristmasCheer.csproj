@@ -48,10 +48,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\IgnoreAccessModifiers.cs" />
     <Compile Include="AddPrefabs.cs" />
+    <Compile Include="AnimatedPieceToggle.cs" />
     <Compile Include="CarouselToggle.cs" />
     <Compile Include="ChristmasCheerPlugin.cs" />
     <Compile Include="PieceAssets.cs" />
     <Compile Include="MainConfig.cs" />
+    <Compile Include="TrainToggle.cs" />
     <Compile Include="Translations.cs" />
     <Compile Include="XmasLights.cs" />
   </ItemGroup>
