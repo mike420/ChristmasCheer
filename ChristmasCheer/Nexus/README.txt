@@ -3,7 +3,9 @@
 
 [size=6][b]Christmas Cheer[/b][/size]
 
-TODO: describe the mod.
+Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house and a musical carousel that you can start and stop.
+
+Every light animates, with seven patterns to choose from, and each decoration has its own pattern and speed settings, so your village can twinkle exactly the way you like.
 
 
 [size=5][b]Donations[/b][/size]
@@ -20,7 +22,40 @@ Thank you for your support, and happy gaming! ...... (A Paypal account is NOT re
 [size=5][b]Features[/b][/size]
 
 [list]
-[*]TODO
+[*][b]9 festive building pieces[/b] on their own tab in the Hammer, all built at a Workbench from Wood and Resin, which you get back if you remove them:
+[/list]
+
+[list]
+[*][b]Fairy Lights[/b] - 1 Resin, 1 Wood - A string of coloured bulbs
+[*][b]Snowflake Lights[/b] - 1 Resin, 1 Wood - A string of glowing white snowflakes
+[*][b]Christmas Garland[/b] - 1 Resin, 1 Wood - Evergreen garland strung with lights
+[*][b]Christmas Wreath[/b] - 1 Resin, 1 Wood - With bells, berries, pine cones and lights
+[*][b]Christmas Tree[/b] - 1 Resin, 1 Wood - Decked with ornaments, tinsel and lights
+[*][b]White Christmas Tree[/b] - 1 Resin, 1 Wood - A snow-white tree with ornaments and lights
+[*][b]Christmas Gates[/b] - 1 Resin, 1 Wood - A pair of light-wrapped gate posts
+[*][b]Gingerbread House[/b] - 1 Resin, 1 Wood - Iced, and trimmed with lights
+[*][b]Christmas Carousel[/b] - 10 Wood, 10 Resin - Turns and plays a festive waltz
+[/list]
+
+[list]
+[*][b]Animated lights:[/b] choose from seven patterns:
+[/list]
+
+[list]
+[*][b]Steady[/b] - Always on
+[*][b]Chase[/b] - A bright pulse runs along the lights
+[*][b]ColourWave[/b] - The colours move along the lights
+[*][b]Twinkle[/b] - Bulbs flick on and off at random
+[*][b]SlowGlow[/b] - Bulbs slowly fade in and out in turn
+[*][b]Flash[/b] - Every bulb blinks together
+[*][b]Combination[/b] - Runs through them all in turn (the default)
+[/list]
+
+[list]
+[*][b]Separate settings for each decoration:[/b] the fairy lights can chase while the tree twinkles. Every placed copy of a decoration runs its pattern in step with the others.
+[*][b]White snowflakes stay white:[/b] they run every pattern except colour changes.
+[*][b]Christmas Carousel:[/b] press [b][E][/b] to start or stop it. While it turns, it plays "Festive Carousel Waltz", which fades with distance. Whether it is running is saved with the piece, so everyone on a server sees the same thing, and stopping it pauses it where it is.
+[*][b]Translated into 9 languages:[/b] English, Chinese, French, German, Polish, Portuguese (Brazilian), Russian, Spanish and Turkish. The text is in [b]BepInEx/config/ChristmasCheer/Translations[/b], one folder per language, and you can edit it there: changes show in game straight away.
 [/list]
 
 
@@ -28,10 +63,61 @@ Thank you for your support, and happy gaming! ...... (A Paypal account is NOT re
 
 Settings are in [b]BepInEx/config/MagicMike.ChristmasCheer.cfg[/b], press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods, or edit them in r2modman/Gale/[url=https://thunderstore.io/c/valheim/p/Azumatt/Official_BepInEx_ConfigurationManager/]Configuration Manager[/url].
 
-General Settings [b]On[/b]
+[b]General Settings[/b]
 [list]
 [*][b]Enable Plugin[/b] (default On)
 [/list]
+
+[b]Fairy Lights[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Snowflake Lights[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Christmas Garland[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Christmas Wreath[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Christmas Tree[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Christmas Gates[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Gingerbread House[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[/list]
+
+[b]Christmas Carousel[/b]
+[list]
+[*][b]Pattern[/b] (default Combination)
+[*][b]Speed[/b] (default 1 (0.25 to 3))
+[*][b]Music Volume[/b] (default 0.8 (0 to 1))
+[/list]
+
+All the settings are local: each player chooses their own, and they are never synced from a server.
 
 
 [size=5][b]Installation[/b][/size]
@@ -68,7 +154,6 @@ For Nexus downloads you will need to install manually.
 [*][url=https://valheim.hexium.gg/mods/MagicMike/ChestPreview]Chest Preview[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/ChristmasCheer]Christmas Cheer[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/DestroyIt]Destroy It[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/EinherjarBodies]Einherjar Bodies[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots]Extra Inventory Slots[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/MyDirtyHoe]My Dirty Hoe[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/ValheimSkies]Valheim Skies[/url]

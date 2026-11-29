@@ -40,13 +40,13 @@ internal static class AddPrefabs
 				new RequirementConfig
 				{
 					Item = "Resin",
-					Amount = 10,
+					Amount = 1,
 					Recover = true
 				},
 				new RequirementConfig
 				{
 					Item = "Wood",
-					Amount = 2,
+					Amount = 1,
 					Recover = true
 				}
 			}
@@ -75,13 +75,13 @@ internal static class AddPrefabs
 				new RequirementConfig
 				{
 					Item = "Resin",
-					Amount = 10,
+					Amount = 1,
 					Recover = true
 				},
 				new RequirementConfig
 				{
 					Item = "Wood",
-					Amount = 2,
+					Amount = 1,
 					Recover = true
 				}
 			}
@@ -110,13 +110,13 @@ internal static class AddPrefabs
                 new RequirementConfig
                 {
                     Item = "Resin",
-                    Amount = 10,
+                    Amount = 1,
                     Recover = true
                 },
                 new RequirementConfig
                 {
                     Item = "Wood",
-                    Amount = 4,
+                    Amount = 1,
                     Recover = true
                 }
             }
@@ -145,13 +145,13 @@ internal static class AddPrefabs
 				new RequirementConfig
 				{
 					Item = "Resin",
-					Amount = 10,
+					Amount = 1,
 					Recover = true
 				},
 				new RequirementConfig
 				{
 					Item = "Wood",
-					Amount = 4,
+					Amount = 1,
 					Recover = true
 				}
 			}
@@ -180,13 +180,13 @@ internal static class AddPrefabs
                 new RequirementConfig
                 {
                     Item = "Wood",
-                    Amount = 20,
+                    Amount = 1,
                     Recover = true
                 },
                 new RequirementConfig
                 {
                     Item = "Resin",
-                    Amount = 10,
+                    Amount = 1,
                     Recover = true
                 }
             }
@@ -215,13 +215,13 @@ internal static class AddPrefabs
                 new RequirementConfig
                 {
                     Item = "Wood",
-                    Amount = 20,
+                    Amount = 1,
                     Recover = true
                 },
                 new RequirementConfig
                 {
                     Item = "Resin",
-                    Amount = 10,
+                    Amount = 1,
                     Recover = true
                 }
             }
@@ -250,13 +250,13 @@ internal static class AddPrefabs
 				new RequirementConfig
 				{
 					Item = "Resin",
-					Amount = 20,
+					Amount = 1,
 					Recover = true
 				},
 				new RequirementConfig
 				{
 					Item = "Wood",
-					Amount = 10,
+					Amount = 1,
 					Recover = true
 				}
 			}
@@ -286,13 +286,13 @@ internal static class AddPrefabs
 				new RequirementConfig
 				{
 					Item = "Wood",
-					Amount = 20,
+					Amount = 1,
 					Recover = true
 				},
 				new RequirementConfig
 				{
 					Item = "Resin",
-					Amount = 10,
+					Amount = 1,
 					Recover = true
 				}
 			}
@@ -321,13 +321,13 @@ internal static class AddPrefabs
                 new RequirementConfig
                 {
                     Item = "Wood",
-                    Amount = 40,
+                    Amount = 10,
                     Recover = true
                 },
                 new RequirementConfig
                 {
                     Item = "Resin",
-                    Amount = 20,
+                    Amount = 10,
                     Recover = true
                 }
             }

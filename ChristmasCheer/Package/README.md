@@ -3,7 +3,9 @@
 
 # 🎄 Christmas Cheer
 
-TODO: describe the mod.
+Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house and a musical carousel that you can start and stop.
+
+Every light animates, with seven patterns to choose from, and each decoration has its own pattern and speed settings, so your village can twinkle exactly the way you like.
 <br>
 <br>
 
@@ -23,7 +25,36 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 
 ## ⭐ Features:
 
-* TODO
+* **9 festive building pieces** on their own tab in the Hammer, all built at a Workbench from Wood and Resin, which you get back if you remove them:
+
+| Piece | Cost | Notes |
+|---|---|---|
+| Fairy Lights | 1 Resin, 1 Wood | A string of coloured bulbs |
+| Snowflake Lights | 1 Resin, 1 Wood | A string of glowing white snowflakes |
+| Christmas Garland | 1 Resin, 1 Wood | Evergreen garland strung with lights |
+| Christmas Wreath | 1 Resin, 1 Wood | With bells, berries, pine cones and lights |
+| Christmas Tree | 1 Resin, 1 Wood | Decked with ornaments, tinsel and lights |
+| White Christmas Tree | 1 Resin, 1 Wood | A snow-white tree with ornaments and lights |
+| Christmas Gates | 1 Resin, 1 Wood | A pair of light-wrapped gate posts |
+| Gingerbread House | 1 Resin, 1 Wood | Iced, and trimmed with lights |
+| Christmas Carousel | 10 Wood, 10 Resin | Turns and plays a festive waltz |
+
+* **Animated lights:** choose from seven patterns:
+
+| Pattern | What the lights do |
+|---|---|
+| Steady | Always on |
+| Chase | A bright pulse runs along the lights |
+| ColourWave | The colours move along the lights |
+| Twinkle | Bulbs flick on and off at random |
+| SlowGlow | Bulbs slowly fade in and out in turn |
+| Flash | Every bulb blinks together |
+| Combination | Runs through them all in turn (the default) |
+
+* **Separate settings for each decoration:** the fairy lights can chase while the tree twinkles. Every placed copy of a decoration runs its pattern in step with the others.
+* **White snowflakes stay white:** they run every pattern except colour changes.
+* **Christmas Carousel:** press **[E]** to start or stop it. While it turns, it plays "Festive Carousel Waltz", which fades with distance. Whether it is running is saved with the piece, so everyone on a server sees the same thing, and stopping it pauses it where it is.
+* **Translated into 9 languages:** English, Chinese, French, German, Polish, Portuguese (Brazilian), Russian, Spanish and Turkish. The text is in `BepInEx/config/ChristmasCheer/Translations`, one folder per language, and you can edit it there: changes show in game straight away.
 
 <br>
 
@@ -34,6 +65,25 @@ Settings are in `BepInEx/config/MagicMike.ChristmasCheer.cfg`, press F7, in game
 | Section | Setting | Default |
 |---|---|---|
 | General Settings | Enable Plugin | On |
+| Fairy Lights | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Snowflake Lights | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Christmas Garland | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Christmas Wreath | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Christmas Tree | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Christmas Gates | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Gingerbread House | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| Christmas Carousel | Pattern | Combination |
+| | Speed | 1 (0.25 to 3) |
+| | Music Volume | 0.8 (0 to 1) |
+
+All the settings are local: each player chooses their own, and they are never synced from a server.
 
 <br>
 
@@ -68,7 +118,6 @@ For Nexus downloads you will need to install manually.
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ChestPreview">Chest Preview</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ChristmasCheer">Christmas Cheer</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/DestroyIt">Destroy It</a>
-  * <a href="https://valheim.hexium.gg/mods/MagicMike/EinherjarBodies">Einherjar Bodies</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots">Extra Inventory Slots</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/MyDirtyHoe">My Dirty Hoe</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ValheimSkies">Valheim Skies</a>

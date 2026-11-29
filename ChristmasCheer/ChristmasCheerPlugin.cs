@@ -12,7 +12,7 @@ namespace ChristmasCheer;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency("com.jotunn.jotunn", BepInDependency.DependencyFlags.HardDependency)]
-[NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Major)]
+[NetworkCompatibility(CompatibilityLevel.NotEnforced, VersionStrictness.None)]
 public class ChristmasCheerPlugin : BaseUnityPlugin
 {
 	public const string PluginName = "ChristmasCheer";

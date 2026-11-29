@@ -76,8 +76,8 @@ try {
         return $parts
     }
 
-    # The config table (icon | Piece | Setting | Default, Piece blank on follow-up rows) becomes one list per piece;
-    # any other table becomes one list item per row
+    # The config table (icon | Piece | Setting | Default, Piece blank on follow-up rows; the Piece column may be called
+    # Section instead) becomes one list per piece; any other table becomes one list item per row
     function Flush-Table {
         $rows = $script:tableRows
         if ($rows.Count -eq 0) { return }
@@ -89,6 +89,7 @@ try {
 
         if (($header -contains 'Setting') -and ($header -contains 'Default')) {
             $pieceColumn = [array]::IndexOf($header, 'Piece')
+            if ($pieceColumn -lt 0) { $pieceColumn = [array]::IndexOf($header, 'Section') }
             $settingColumn = [array]::IndexOf($header, 'Setting')
             $defaultColumn = [array]::IndexOf($header, 'Default')
             $started = $false
