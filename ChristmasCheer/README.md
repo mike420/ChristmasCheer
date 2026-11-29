@@ -1,6 +1,6 @@
 # 🎄 Christmas Cheer
 
-Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house and a musical carousel that you can start and stop.
+Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, a toy train that circles its track and a musical carousel that you can start and stop.
 
 Every light animates, with seven patterns to choose from, and each decoration has its own pattern and speed settings, so your village can twinkle exactly the way you like.
 <br>
@@ -29,7 +29,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 
 ## ⭐ Features:
 
-* **9 festive building pieces** on their own tab in the Hammer, all built at a Workbench from Wood and Resin, which you get back if you remove them:
+* **10 festive building pieces** on their own tab in the Hammer, all built at a Workbench from Wood and Resin, which you get back if you remove them:
 
 | Piece | Cost | Notes |
 |---|---|---|
@@ -42,6 +42,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 | Christmas Gates | 1 Resin, 1 Wood | A pair of light-wrapped gate posts |
 | Gingerbread House | 1 Resin, 1 Wood | Iced, and trimmed with lights |
 | Christmas Carousel | 10 Wood, 10 Resin | Turns and plays a festive waltz |
+| Christmas Toy Train | 4 Wood, 2 Resin | Pulls a cart of presents round its oval track |
 
 * **Animated lights:** choose from seven patterns:
 
@@ -108,6 +109,7 @@ For Nexus downloads you will need to install manually.
 ## 📜 Credits:
 
   * Carousel model: "<a href="https://sketchfab.com/3d-models/christmas-carousel-fa6e353954f8424f9f466571d8ae949e">Christmas Carousel</a>" by <a href="https://sketchfab.com/SkyeSladeUT">SkyeSladeUT</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (rescaled, parts renamed and a few faces fixed for Valheim)
+  * Toy train model: "<a href="https://sketchfab.com/3d-models/stylized-christmas-toy-train-modular-track-kit-e2e210d59a104c41b9a7dde1c234b05f">Stylized Christmas Toy Train & Modular Track Kit</a>" by <a href="https://sketchfab.com/willowboxart">WillowBoxArt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (the oval train and track only, made into a Valheim piece)
   * Carousel music: "Festive Carousel Waltz" from <a href="https://stocktune.com/free-music/festive-carousel-waltz-153157-101011">StockTune</a>
 
 <br>
