@@ -12,5 +12,5 @@ internal class CarouselToggle : AnimatedPieceToggle
 
 	protected override int StoppedKey => s_stopped;
 
-	protected override float MusicVolume => MainConfig.carouselMusicVolume.Value;
+	protected override float SoundVolume => MainConfig.carouselMusicVolume.Value;
 }

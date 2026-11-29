@@ -5,7 +5,7 @@ namespace ChristmasCheer;
 /// <summary>
 /// Lets players start and stop an animated piece from its hover text ([E] Start / Stop), like CoreWoodExtras' fish pond.
 /// Whether it is running is kept in the piece's ZDO, so everyone sees the same; stopping pauses the animation where it
-/// is. If the piece has an AudioSource and <see cref="MusicVolume"/> is above 0, its music plays while it runs, and
+/// is. If the piece has an AudioSource and <see cref="SoundVolume"/> is above 0, its sound plays while it runs, and
 /// pauses and carries on with it. Each piece has its own subclass, naming the ZDO key its state is saved under.
 /// </summary>
 internal abstract class AnimatedPieceToggle : MonoBehaviour, Hoverable, Interactable
@@ -13,35 +13,38 @@ internal abstract class AnimatedPieceToggle : MonoBehaviour, Hoverable, Interact
 	private ZNetView _nview;
 	private Piece _piece;
 	private Animator _animator;
-	private AudioSource _music;
-	private bool _musicPaused;
+	private AudioSource _sound;
+	private bool _soundPaused;
 
 	/// <summary>The ZDO key that holds whether the piece is stopped (it runs by default).</summary>
 	protected abstract int StoppedKey { get; }
 
-	/// <summary>The volume of the piece's music, from 0 (off) to 1. Pieces without music leave it at 0.</summary>
-	protected virtual float MusicVolume => 0f;
+	/// <summary>The volume of the piece's sound, from 0 (off) to 1. Pieces without a sound leave it at 0.</summary>
+	protected virtual float SoundVolume => 0f;
 
 	protected virtual void Awake()
 	{
 		_nview = GetComponent<ZNetView>();
 		_piece = GetComponent<Piece>();
 		_animator = GetComponentInChildren<Animator>();
-		_music = GetComponent<AudioSource>();
+		_sound = GetComponent<AudioSource>();
 		if (_nview == null || !_nview.IsValid())
 		{
 			return;   // (the build ghost, or not yet in the world)
 		}
-		if (_music != null && AudioMan.instance != null)
+		if (_sound != null && AudioMan.instance != null)
 		{
-			_music.outputAudioMixerGroup = AudioMan.instance.m_ambientMixer;   // follows the game's ambient volume
+			_sound.outputAudioMixerGroup = AudioMan.instance.m_ambientMixer;   // follows the game's ambient volume
 		}
 		SyncState();
-		// Picks up changes made by other players, and to the music volume
+		// Picks up changes made by other players, and to the sound's volume
 		InvokeRepeating(nameof(SyncState), 0.5f, 0.5f);
 	}
 
 	private bool IsStopped => _nview != null && _nview.IsValid() && _nview.GetZDO().GetBool(StoppedKey);
+
+	/// <summary>Whether the piece is placed in the world and running (never for the build ghost).</summary>
+	protected bool IsRunning => _nview != null && _nview.IsValid() && !_nview.GetZDO().GetBool(StoppedKey);
 
 	private void SyncState()
 	{
@@ -58,28 +61,28 @@ internal abstract class AnimatedPieceToggle : MonoBehaviour, Hoverable, Interact
 				_animator.speed = speed;
 			}
 		}
-		if (_music != null && _music.clip != null)
+		if (_sound != null && _sound.clip != null)
 		{
-			float volume = MusicVolume;
-			_music.volume = volume;
+			float volume = SoundVolume;
+			_sound.volume = volume;
 			bool play = running && volume > 0f;
-			if (play && !_music.isPlaying)
+			if (play && !_sound.isPlaying)
 			{
 				// Carries on from where it was paused
-				if (_musicPaused)
+				if (_soundPaused)
 				{
-					_music.UnPause();
+					_sound.UnPause();
 				}
 				else
 				{
-					_music.Play();
+					_sound.Play();
 				}
-				_musicPaused = false;
+				_soundPaused = false;
 			}
-			else if (!play && _music.isPlaying)
+			else if (!play && _sound.isPlaying)
 			{
-				_music.Pause();
-				_musicPaused = true;
+				_sound.Pause();
+				_soundPaused = true;
 			}
 		}
 	}

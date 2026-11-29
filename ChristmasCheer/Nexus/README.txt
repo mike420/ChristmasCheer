@@ -56,7 +56,7 @@ Thank you for your support, and happy gaming! ...... (A Paypal account is NOT re
 [*][b]Separate settings for each decoration:[/b] the fairy lights can chase while the tree twinkles. Every placed copy of a decoration runs its pattern in step with the others.
 [*][b]White snowflakes stay white:[/b] they run every pattern except colour changes.
 [*][b]Christmas Carousel:[/b] press [b][E][/b] to start or stop it. While it turns, it plays "Festive Carousel Waltz", which fades with distance. Whether it is running is saved with the piece, so everyone on a server sees the same thing, and stopping it pauses it where it is.
-[*][b]Christmas Toy Train:[/b] press [b][E][/b] to start or stop it, the same way: everyone on a server sees the same thing, and stopping it pauses it where it is.
+[*][b]Christmas Toy Train:[/b] press [b][E][/b] to start or stop it, the same way: while it runs it chugs along and blows its whistle now and then, everyone on a server sees the same thing, and stopping it pauses it where it is.
 [*][b]Translated into 9 languages:[/b] English, Chinese, French, German, Polish, Portuguese (Brazilian), Russian, Spanish and Turkish. The text is in [b]BepInEx/config/ChristmasCheer/Translations[/b], one folder per language, and you can edit it there: changes show in game straight away.
 [/list]
 
@@ -117,6 +117,11 @@ Settings are in [b]BepInEx/config/MagicMike.ChristmasCheer.cfg[/b], press F7, in
 [*][b]Pattern[/b] (default Combination)
 [*][b]Speed[/b] (default 1 (0.25 to 3))
 [*][b]Music Volume[/b] (default 0.8 (0 to 1))
+[/list]
+
+[b]Christmas Toy Train[/b]
+[list]
+[*][b]Sound Volume[/b] (default 0.6 (0 to 1))
 [/list]
 
 All the settings are local: each player chooses their own, and they are never synced from a server.

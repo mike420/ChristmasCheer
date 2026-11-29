@@ -337,29 +337,8 @@ internal static class AddPrefabs
 		WearNTear component = gameObject.GetComponent<WearNTear>();
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
-		// Its music: a looping 3D sound, played by CarouselToggle while it runs
-		AudioClip music = ChristmasCheerPlugin.christmasBundle.LoadAsset<AudioClip>("Festive_Carousel_Waltz");
-		if (music == null)
-		{
-			Jotunn.Logger.LogWarning("[ChristmasCheer] The carousel's music (Festive_Carousel_Waltz) is not in the asset bundle.");
-		}
-		else
-		{
-			AudioSource source = gameObject.GetComponent<AudioSource>();
-			if (!source)
-			{
-				source = gameObject.AddComponent<AudioSource>();
-			}
-			source.clip = music;
-			source.loop = true;
-			source.playOnAwake = false;
-			source.spatialBlend = 1f;   // heard from the carousel, fading with distance
-			source.rolloffMode = AudioRolloffMode.Linear;
-			source.minDistance = 6f;
-			source.maxDistance = 35f;
-			source.dopplerLevel = 0f;
-			source.volume = MainConfig.carouselMusicVolume.Value;
-		}
+		// Its music, played by CarouselToggle while it runs
+		AddSound(gameObject, "Festive_Carousel_Waltz", "carousel's music", loop: true, MainConfig.carouselMusicVolume.Value, minDistance: 6f, maxDistance: 35f);
 		// Its string lights (they turn with it), with their own settings
 		XmasLights.Set("carousel", MainConfig.carouselPattern, MainConfig.carouselSpeed).Setup(gameObject);
 		// [E] to start and stop it
@@ -401,11 +380,50 @@ internal static class AddPrefabs
 		WearNTear component = gameObject.GetComponent<WearNTear>();
 		component.m_destroyedEffect = breakWood;
 		component.m_hitEffect = hitWood;
+		// Its chugging, played by TrainToggle while it runs (a toy, so heard from closer than the carousel)
+		AddSound(gameObject, "steam-locomotive-chugging_1bpm", "toy train's chugging", loop: true, MainConfig.trainSoundVolume.Value, minDistance: 3f, maxDistance: 20f);
+		// Its whistle, which TrainToggle blows now and then while it runs: on a child of its own, so it doesn't take the
+		// chugging's AudioSource, and carrying a little further than the chugging
+		Transform whistle = gameObject.transform.Find(TrainToggle.WhistleChild);
+		if (whistle == null)
+		{
+			whistle = new GameObject(TrainToggle.WhistleChild).transform;
+			whistle.SetParent(gameObject.transform, false);
+		}
+		AddSound(whistle.gameObject, "henrys-whistle", "toy train's whistle", loop: false, volume: 1f, minDistance: 4f, maxDistance: 30f);
 		// [E] to start and stop it
 		if (!gameObject.GetComponent<TrainToggle>())
 		{
 			gameObject.AddComponent<TrainToggle>();
 		}
 		PieceManager.Instance.AddPiece(customPiece);
+	}
+
+	/// <summary>
+	/// Gives an object a 3D sound from the bundle, heard from it and fading with distance, which the piece's
+	/// <see cref="AnimatedPieceToggle"/> plays. Logs a warning, and leaves it silent, if the clip isn't in the bundle.
+	/// </summary>
+	private static void AddSound(GameObject host, string clipName, string what, bool loop, float volume, float minDistance, float maxDistance)
+	{
+		AudioClip clip = ChristmasCheerPlugin.christmasBundle.LoadAsset<AudioClip>(clipName);
+		if (clip == null)
+		{
+			Jotunn.Logger.LogWarning($"[ChristmasCheer] The {what} ({clipName}) is not in the asset bundle.");
+			return;
+		}
+		AudioSource source = host.GetComponent<AudioSource>();
+		if (!source)
+		{
+			source = host.AddComponent<AudioSource>();
+		}
+		source.clip = clip;
+		source.loop = loop;
+		source.playOnAwake = false;
+		source.spatialBlend = 1f;   // heard from the piece, fading with distance
+		source.rolloffMode = AudioRolloffMode.Linear;
+		source.minDistance = minDistance;
+		source.maxDistance = maxDistance;
+		source.dopplerLevel = 0f;
+		source.volume = volume;
 	}
 }
