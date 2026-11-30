@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.2</td>
+    <td>
+    <ul>
+      <li>Fixed "RuntimeNavMeshBuilder: Source mesh christmas_snowman is skipped because it does not allow read access" errors in the log when Snowman Lights are placed.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.1</td>
     <td>
     <ul>
