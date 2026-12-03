@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.4</td>
+    <td>
+    <ul>
+      <li>Added Santa's Cabin: a cosy little log cabin fit for Santa himself.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.3</td>
     <td>
     <ul>

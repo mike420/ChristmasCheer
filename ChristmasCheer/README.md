@@ -1,6 +1,6 @@
 # 🎄 Christmas Cheer
 
-Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, glowing window pictures of angels, bells, a reindeer and a snowman, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, a little snowman, a toy train that circles its track and a musical carousel that you can start and stop.
+Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, glowing window pictures of angels, bells, a reindeer and a snowman, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, Santa's cabin, a little snowman, a toy train that circles its track and a musical carousel that you can start and stop.
 
 Every light animates, with seven patterns to choose from, and each decoration has its own pattern and speed settings, so your village can twinkle exactly the way you like.
 <br>
@@ -48,6 +48,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 | Christmas Carousel | 10 Wood, 10 Resin | Turns and plays a festive waltz |
 | Christmas Toy Train | 4 Wood, 2 Resin | Pulls a cart of presents round its oval track |
 | Little Snowman | 1 Wood, 1 Resin | A cheerful snowman with a carrot nose and twig arms |
+| Santa's Cabin | 10 Wood, 2 Resin | A cosy little log cabin fit for Santa himself |
 
 * **Animated lights:** choose from seven patterns:
 

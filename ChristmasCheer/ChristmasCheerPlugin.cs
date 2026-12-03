@@ -16,7 +16,7 @@ namespace ChristmasCheer;
 public class ChristmasCheerPlugin : BaseUnityPlugin
 {
 	public const string PluginName = "ChristmasCheer";
-	public const string PluginVersion = "1.0.3";
+	public const string PluginVersion = "1.0.4";
 	public const string PluginAuthor = "MagicMike";
 	internal const string PluginGUID = "MagicMike.ChristmasCheer";
 	internal const string PluginCopy = "Copyright © MagicMike 2026";

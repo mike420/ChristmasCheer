@@ -29,6 +29,7 @@ internal static class AddPrefabs
 		ChristmasCheerPlugin.TryAddPiece(AddXmasCarousel);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasTrain);
 		ChristmasCheerPlugin.TryAddPiece(AddXmasOlaf);
+		ChristmasCheerPlugin.TryAddPiece(AddXmasCabin);
 	}
 
 	public static void AddXmasLights01()
@@ -478,6 +479,40 @@ internal static class AddPrefabs
 				{
 					Item = "Resin",
 					Amount = 1,
+					Recover = true
+				}
+			}
+		});
+		gameObject.GetComponent<Piece>().m_placeEffect = buildWood;
+		WearNTear component = gameObject.GetComponent<WearNTear>();
+		component.m_destroyedEffect = breakWood;
+		component.m_hitEffect = hitWood;
+		PieceManager.Instance.AddPiece(customPiece);
+	}
+
+	public static void AddXmasCabin()
+	{
+		GameObject gameObject = ChristmasCheerPlugin.christmasBundle.LoadAsset<GameObject>("mm_xmas_cabin");
+		CustomPiece customPiece = new CustomPiece(gameObject, fixReference: true, new PieceConfig
+		{
+			Name = "$piece_xmas_cabin",
+			Description = "$piece_xmas_cabin_description",
+			CraftingStation = "piece_workbench",
+			PieceTable = "_HammerPieceTable",
+			Category = Category,
+			Usage = new[] { PieceUsages.Building },
+			Requirements = new RequirementConfig[2]
+			{
+				new RequirementConfig
+				{
+					Item = "Wood",
+					Amount = 10,
+					Recover = true
+				},
+				new RequirementConfig
+				{
+					Item = "Resin",
+					Amount = 2,
 					Recover = true
 				}
 			}
