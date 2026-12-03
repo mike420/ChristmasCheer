@@ -3,7 +3,7 @@
 
 # 🎄 Christmas Cheer
 
-Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, glowing window pictures of angels, bells, a reindeer and a snowman, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, a toy train that circles its track and a musical carousel that you can start and stop.
+Deck your halls for Yule! Christmas Cheer adds a full set of festive decorations to the Hammer: twinkling fairy lights, glowing snowflakes, glowing window pictures of angels, bells, a reindeer and a snowman, garlands, a wreath, Christmas trees, light-wrapped gates, a gingerbread house, a little snowman, a toy train that circles its track and a musical carousel that you can start and stop.
 
 Every light animates, with seven patterns to choose from, and each decoration has its own pattern and speed settings, so your village can twinkle exactly the way you like.
 <br>
@@ -43,6 +43,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 | Gingerbread House | 1 Resin, 1 Wood | Iced, and trimmed with lights |
 | Christmas Carousel | 10 Wood, 10 Resin | Turns and plays a festive waltz |
 | Christmas Toy Train | 4 Wood, 2 Resin | Pulls a cart of presents round its oval track |
+| Little Snowman | 1 Wood, 1 Resin | A cheerful snowman with a carrot nose and twig arms |
 
 * **Animated lights:** choose from seven patterns:
 
@@ -144,4 +145,4 @@ For Nexus downloads you will need to install manually.
 
 <br>
 
-## 💬 Comments/Suggestions/Help: <a href="https://discord.gg/mnr36G6J4x">Discord</a>.
+## 💬 Comments/Suggestions/Help: <a href="https://discord.gg/mnr36G6J4x"> ![](https://imgup.uk/i/IYW1fBeN.png)</a>

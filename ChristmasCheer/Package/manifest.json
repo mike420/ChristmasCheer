@@ -1,7 +1,7 @@
 {
   "name": "ChristmasCheer",
-  "description": "Festive Christmas decorations for the Hammer: fairy, snowflake and window lights, garland, wreath, trees, gates, a gingerbread house, a toy train and a musical carousel, with animated light patterns.",
-  "version_number": "1.0.2",
+  "description": "Festive Christmas decorations for the Hammer: fairy, snowflake and window lights, garland, wreath, trees, gates, a gingerbread house, a little snowman, a toy train and a musical carousel, with animated light patterns.",
+  "version_number": "1.0.3",
   "website_url": "https://discord.gg/mnr36G6J4x",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360",

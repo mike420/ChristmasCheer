@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.3</td>
+    <td>
+    <ul>
+      <li>Added the Little Snowman: a cheerful snowman with a carrot nose and twig arms.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.2</td>
     <td>
     <ul>
